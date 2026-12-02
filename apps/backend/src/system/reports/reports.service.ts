@@ -1,10 +1,10 @@
 import { Collection, EntityManager } from "@mikro-orm/postgresql";
 import { Injectable } from "@nestjs/common";
-import { Participant } from "../../research/participants/participant.entity";
-import { Entry } from "../../research/entries/entry.entity";
+import { Participant } from "../../research/participants/participant.entity.js";
+import { Entry } from "../../research/entries/entry.entity.js";
 import { differenceInSeconds, parse } from "date-fns";
 import { stringify } from "csv-stringify/sync";
-import { Language } from "../../defaults/languages/language.entity";
+import { Language } from "../../defaults/languages/language.entity.js";
 import { entriesByInterval } from "@quassel/utils";
 
 type LanguageExposure = Map<Language, number>;

@@ -1,9 +1,9 @@
 import { Injectable } from "@nestjs/common";
 import { exec } from "node:child_process";
 import { promisify } from "node:util";
-import { ConfigService } from "../../config/config.service";
+import { ConfigService } from "../../config/config.service.js";
 import { EntityManager } from "@mikro-orm/postgresql";
-import { Entry } from "../../research/entries/entry.entity";
+import { Entry } from "../../research/entries/entry.entity.js";
 
 const execPromise = promisify(exec);
 

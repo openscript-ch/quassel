@@ -1,5 +1,5 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from "@nestjs/common";
-import { ParticipantsService } from "./participants.service";
+import { ParticipantsService } from "./participants.service.js";
 import {
   ApiBody,
   ApiExtraModels,
@@ -10,16 +10,16 @@ import {
   ApiUnprocessableEntityResponse,
   getSchemaPath,
 } from "@nestjs/swagger";
-import { ParticipantCreationDto, ParticipantMutationDto, ParticipantResponseDto, ParticipantSortableField } from "./participant.dto";
-import { ErrorResponseDto } from "../../common/dto/error.dto";
-import { Roles } from "../../system/users/roles.decorator";
-import { UserRole } from "../../system/users/user.entity";
-import { QuestionnairesService } from "../questionnaires/questionnaires.service";
-import { OneOrMany } from "../../types";
-import { EntriesService } from "../entries/entries.service";
-import { EntryTemplateDto } from "../entries/entry.dto";
-import { Serialize } from "../../common/decorators/serialize";
-import { SortOrder } from "../../common/dto/sort.dto";
+import { ParticipantCreationDto, ParticipantMutationDto, ParticipantResponseDto, ParticipantSortableField } from "./participant.dto.js";
+import { ErrorResponseDto } from "../../common/dto/error.dto.js";
+import { Roles } from "../../system/users/roles.decorator.js";
+import { UserRole } from "../../system/users/user.entity.js";
+import { QuestionnairesService } from "../questionnaires/questionnaires.service.js";
+import { OneOrMany } from "../../types.js";
+import { EntriesService } from "../entries/entries.service.js";
+import { EntryTemplateDto } from "../entries/entry.dto.js";
+import { Serialize } from "../../common/decorators/serialize.js";
+import { SortOrder } from "../../common/dto/sort.dto.js";
 
 @ApiTags("Participants")
 @ApiExtraModels(ParticipantCreationDto)

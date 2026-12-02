@@ -1,3 +1,21 @@
 packages:
   - 'libs/*'
   - 'apps/*'
+minimumReleaseAgeExclude:
+  - brace-expansion@5.1.2
+  - package-manager-detector@1.10.0
+  - "@iconify/json@2.2.564"
+allowBuilds:
+  "@nestjs/core": true
+  '@parcel/watcher': set this to true or false
+  "@scarf/scarf": true
+  "@sentry-internal/node-cpu-profiler": true
+  core-js-pure: true
+  esbuild: true
+  nx: true
+  sharp: true
+  sodium-native: true
+  unrs-resolver: true
+
+overrides:
+  fastify: "5.8.4"

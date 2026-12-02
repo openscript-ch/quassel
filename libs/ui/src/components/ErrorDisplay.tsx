@@ -13,7 +13,7 @@ export function ErrorDisplay({ error, title = "Something went wrong!" }: ErrorDi
         <img width={300} src={Error} />
         <Title>{title}</Title>
         {error && (
-          <Alert title={error.name} color="uzhBerry">
+          <Alert title={error.name} c="uzhBerry">
             <Stack>
               <Code>{error.message}</Code>
               <Spoiler hideLabel="Hide" showLabel="Show stack trace" maxHeight={0}>

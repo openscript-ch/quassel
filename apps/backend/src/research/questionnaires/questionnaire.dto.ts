@@ -1,8 +1,8 @@
 import { ApiProperty, PartialType } from "@nestjs/swagger";
 import { Expose, Type } from "class-transformer";
 import { IsDateString, IsNotEmpty, IsOptional } from "class-validator";
-import { EntryResponseDto } from "../entries/entry.dto";
-import { ParticipantResponseDto } from "../participants/participant.dto";
+import { EntryResponseDto } from "../entries/entry.dto.js";
+import { ParticipantResponseDto } from "../participants/participant.dto.js";
 
 class QuestionnaireBaseDto {
   @ApiProperty({ example: "2024-11-01T07:00:00.000Z", description: "The starting date of the questionnaire" })

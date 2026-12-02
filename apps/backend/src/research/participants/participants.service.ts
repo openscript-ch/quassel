@@ -1,10 +1,10 @@
 import { InjectRepository } from "@mikro-orm/nestjs";
 import { Injectable, UnprocessableEntityException } from "@nestjs/common";
 import { EntityManager, EntityRepository, FilterQuery, QueryOrderMap, UniqueConstraintViolationException } from "@mikro-orm/core";
-import { ParticipantCreationDto, ParticipantMutationDto } from "./participant.dto";
-import { Participant } from "./participant.entity";
-import { OneOrMany } from "../../types";
-import { SortOrder } from "../../common/dto/sort.dto";
+import { ParticipantCreationDto, ParticipantMutationDto } from "./participant.dto.js";
+import { Participant } from "./participant.entity.js";
+import { OneOrMany } from "../../types.js";
+import { SortOrder } from "../../common/dto/sort.dto.js";
 
 @Injectable()
 export class ParticipantsService {

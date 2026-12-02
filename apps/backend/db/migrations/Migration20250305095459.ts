@@ -1,5 +1,5 @@
 import { Migration } from '@mikro-orm/migrations';
-import { Questionnaire } from '../../src/research/questionnaires/questionnaire.entity';
+import { Questionnaire } from '../../src/research/questionnaires/questionnaire.entity.js';
 
 export class Migration20250305095459 extends Migration {
 

@@ -1,7 +1,8 @@
-import { Cascade, Check, Entity, ManyToOne, Property } from "@mikro-orm/core";
-import { BaseEntity } from "../../common/entities/base.entity";
-import { Language } from "../../defaults/languages/language.entity";
-import { Entry } from "../entries/entry.entity";
+import { Cascade } from "@mikro-orm/core";
+import { Entity, ManyToOne, Property, Check } from "@mikro-orm/decorators/legacy";
+import { BaseEntity } from "../../common/entities/base.entity.js";
+import type { Language } from "../../defaults/languages/language.entity.js";
+import type { Entry } from "../entries/entry.entity.js";
 
 @Entity()
 export class EntryLanguage extends BaseEntity {
@@ -12,6 +13,6 @@ export class EntryLanguage extends BaseEntity {
   @ManyToOne()
   language!: Language;
 
-  @ManyToOne({ cascade: [Cascade.ALL] })
+  @ManyToOne({ cascade: [Cascade.ALL], deleteRule: "cascade", updateRule: "cascade" })
   entry!: Entry;
 }

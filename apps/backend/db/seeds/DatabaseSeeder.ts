@@ -1,16 +1,16 @@
 import type { EntityManager } from "@mikro-orm/core";
 import { Seeder } from "@mikro-orm/seeder";
-import { User, UserRole } from "../../src/system/users/user.entity";
-import { getPasswordHash } from "../../src/common/utils/encrypt";
-import { Carer } from "../../src/defaults/carers/carer.entity";
-import { Participant } from "../../src/research/participants/participant.entity";
-import { Language } from "../../src/defaults/languages/language.entity";
-import { LanguageCreationDto } from "../../src/defaults/languages/language.dto";
-import { CarerCreationDto } from "../../src/defaults/carers/carer.dto";
-import { ParticipantCreationDto } from "../../src/research/participants/participant.dto";
-import { UserCreationDto } from "../../src/system/users/user.dto";
-import { StudyCreationDto } from "../../src/research/studies/study.dto";
-import { Study } from "../../src/research/studies/study.entity";
+import { User, UserRole } from "../../src/system/users/user.entity.js";
+import { getPasswordHash } from "../../src/common/utils/encrypt.js";
+import { Carer } from "../../src/defaults/carers/carer.entity.js";
+import { Participant } from "../../src/research/participants/participant.entity.js";
+import { Language } from "../../src/defaults/languages/language.entity.js";
+import { LanguageCreationDto } from "../../src/defaults/languages/language.dto.js";
+import { CarerCreationDto } from "../../src/defaults/carers/carer.dto.js";
+import { ParticipantCreationDto } from "../../src/research/participants/participant.dto.js";
+import { UserCreationDto } from "../../src/system/users/user.dto.js";
+import { StudyCreationDto } from "../../src/research/studies/study.dto.js";
+import { Study } from "../../src/research/studies/study.entity.js";
 
 export class DatabaseSeeder extends Seeder {
   async run(em: EntityManager) {

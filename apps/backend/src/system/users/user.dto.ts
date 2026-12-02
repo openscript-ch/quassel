@@ -1,6 +1,6 @@
 import { ApiProperty, PartialType } from "@nestjs/swagger";
 import { IsEmail, IsNotEmpty, IsOptional, IsString, IsStrongPassword } from "class-validator";
-import { UserRole } from "../users/user.entity";
+import { UserRole } from "../users/user.entity.js";
 import { Expose } from "class-transformer";
 
 class UserBaseDto {

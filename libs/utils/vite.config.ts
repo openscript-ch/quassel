@@ -1,24 +1,20 @@
+import { resolve } from "node:path";
 import { defineConfig } from "vite";
 import dts from "vite-plugin-dts";
-import packageJson from "./package.json";
 
 export default defineConfig({
   build: {
-    ssr: true,
     lib: {
-      entry: "src/index.ts",
-      name: packageJson.name,
+      entry: resolve(__dirname, "src/index.ts"),
+      formats: ["es"],
+      fileName: "index",
     },
-    rollupOptions: {
-      output: {
-        globals: {
-          dayjs: "dayjs",
-          "dayjs/plugin/utc.js": "dayjsPluginUtc",
-          "dayjs/plugin/customParseFormat.js": "dayjsPluginCustomParseFormat",
-          "dayjs/plugin/isoWeek.js": "dayjsPluginIsoWeek",
-        },
+
+    rolldownOptions: {
+      watch: {
+        exclude: ["dist/**"],
       },
     },
   },
-  plugins: [dts({ entryRoot: "src", tsconfigPath: "tsconfig.json" })],
+  plugins: [dts({ insertTypesEntry: true })],
 });

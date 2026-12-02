@@ -1,4 +1,4 @@
-import { ActionIcon, Affix, Container, IconMaximize, IconMaximizeOff, useFullscreen } from "@quassel/ui";
+import { ActionIcon, Affix, Container, IconMaximize, IconMaximizeOff, useFullscreenDocument } from "@quassel/ui";
 import { createFileRoute, Outlet } from "@tanstack/react-router";
 import { $layout } from "../../stores/layout";
 import { useEffect } from "react";
@@ -8,7 +8,7 @@ export const Route = createFileRoute("/_auth/questionnaire")({
 });
 
 function QuestionnaireLayout() {
-  const { fullscreen, toggle } = useFullscreen();
+  const { fullscreen, toggle } = useFullscreenDocument();
 
   useEffect(() => {
     $layout.set({ fullscreen });

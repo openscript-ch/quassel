@@ -1,6 +1,7 @@
-import { Collection, Entity, Formula, ManyToMany, Property } from "@mikro-orm/core";
-import { BaseEntity } from "../../common/entities/base.entity";
-import { Participant } from "../participants/participant.entity";
+import { Collection } from "@mikro-orm/core";
+import { Entity, ManyToMany, Property, Formula } from "@mikro-orm/decorators/legacy";
+import { BaseEntity } from "../../common/entities/base.entity.js";
+import { Participant } from "../participants/participant.entity.js";
 
 @Entity()
 export class Study extends BaseEntity {

@@ -1,8 +1,8 @@
 import { ApiProperty, PartialType } from "@nestjs/swagger";
 import { Expose, Type } from "class-transformer";
 import { IsOptional, Min, Max, IsMilitaryTime } from "class-validator";
-import { CarerResponseDto } from "../../defaults/carers/carer.dto";
-import { EntryLanguageCreationDto, EntryLanguageResponseDto } from "../entry-languages/entry-language.dto";
+import { CarerResponseDto } from "../../defaults/carers/carer.dto.js";
+import { EntryLanguageCreationDto, EntryLanguageResponseDto } from "../entry-languages/entry-language.dto.js";
 
 class EntryBaseDto {
   @ApiProperty({ example: "2024-11-01T07:00:00.000Z", description: "The starting date of the entry" })

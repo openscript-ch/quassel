@@ -1,7 +1,7 @@
 import { Test, TestingModule } from "@nestjs/testing";
-import { LanguagesService } from "./languages.service";
+import { LanguagesService } from "./languages.service.js";
 import { getRepositoryToken } from "@mikro-orm/nestjs";
-import { Language } from "./language.entity";
+import { Language } from "./language.entity.js";
 import { EntityManager } from "@mikro-orm/core";
 
 describe("LanguagesService", () => {

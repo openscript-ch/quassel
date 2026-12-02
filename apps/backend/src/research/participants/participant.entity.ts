@@ -1,8 +1,9 @@
-import { BaseEntity, Collection, Entity, ManyToMany, OneToMany, PrimaryKey, Property } from "@mikro-orm/core";
-import { Carer } from "../../defaults/carers/carer.entity";
-import { Language } from "../../defaults/languages/language.entity";
-import { Questionnaire } from "../questionnaires/questionnaire.entity";
-import { Study } from "../studies/study.entity";
+import { BaseEntity, Collection } from "@mikro-orm/core";
+import { Entity, OneToMany, Property, ManyToMany, PrimaryKey } from "@mikro-orm/decorators/legacy";
+import { Carer } from "../../defaults/carers/carer.entity.js";
+import { Language } from "../../defaults/languages/language.entity.js";
+import { Questionnaire } from "../questionnaires/questionnaire.entity.js";
+import { Study } from "../studies/study.entity.js";
 
 @Entity()
 export class Participant extends BaseEntity {

@@ -1,9 +1,9 @@
 import { Injectable } from "@nestjs/common";
-import { StudyParticipantMutationDto } from "./study-participants.dto";
+import { StudyParticipantMutationDto } from "./study-participants.dto.js";
 import { InjectRepository } from "@mikro-orm/nestjs";
-import { Study } from "../studies/study.entity";
+import { Study } from "../studies/study.entity.js";
 import { EntityManager, EntityRepository } from "@mikro-orm/core";
-import { Participant } from "../participants/participant.entity";
+import { Participant } from "../participants/participant.entity.js";
 
 @Injectable()
 export class StudyParticipantsService {

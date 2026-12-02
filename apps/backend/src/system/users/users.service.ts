@@ -1,9 +1,9 @@
 import { Injectable, UnprocessableEntityException } from "@nestjs/common";
 import { InjectRepository } from "@mikro-orm/nestjs";
-import { User } from "./user.entity";
+import { User } from "./user.entity.js";
 import { EntityManager, EntityRepository, FilterQuery, UniqueConstraintViolationException } from "@mikro-orm/core";
-import { getPasswordHash } from "../../common/utils/encrypt";
-import { UserCreationDto, UserMutationDto } from "./user.dto";
+import { getPasswordHash } from "../../common/utils/encrypt.js";
+import { UserCreationDto, UserMutationDto } from "./user.dto.js";
 
 @Injectable()
 export class UsersService {

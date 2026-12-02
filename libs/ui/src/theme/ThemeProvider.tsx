@@ -32,6 +32,7 @@ export const defaultTheme: MantineThemeOverride = createTheme({
     uzhWhite: convertUZHColorsToMantine(uzhColors.uzhWhite),
   },
   primaryColor: "uzhGold",
+  defaultRadius: "sm",
 });
 
 export function ThemeProvider({ children, ...args }: ThemeProviderProps) {

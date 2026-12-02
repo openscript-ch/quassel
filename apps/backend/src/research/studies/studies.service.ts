@@ -1,8 +1,8 @@
 import { EntityRepository, EntityManager, UniqueConstraintViolationException, FilterQuery } from "@mikro-orm/core";
 import { InjectRepository } from "@mikro-orm/nestjs";
 import { Injectable, UnprocessableEntityException } from "@nestjs/common";
-import { StudyCreationDto, StudyMutationDto } from "./study.dto";
-import { Study } from "./study.entity";
+import { StudyCreationDto, StudyMutationDto } from "./study.dto.js";
+import { Study } from "./study.entity.js";
 
 @Injectable()
 export class StudiesService {

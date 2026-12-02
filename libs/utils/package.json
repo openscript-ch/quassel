@@ -7,13 +7,13 @@
   "description": "",
   "author": "openscript GmbH",
   "license": "MIT",
-  "main": "./dist/index.cjs",
+  "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
     }
   },
   "files": [
@@ -21,20 +21,20 @@
   ],
   "scripts": {
     "dev": "nx run-many -t build:dev --output-style stream-without-prefixes",
-    "build": "vite build --minify",
-    "build:dev": "vite build --watch --sourcemap",
+    "build": "vite build --minify --bypass-lock",
+    "build:dev": "vite build --watch --sourcemap --bypass-lock",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest"
   },
   "dependencies": {
-    "dayjs": "^1.11.20"
+    "dayjs": "^1.11.23"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "typescript": "^5.9.3",
-    "vite": "7.3.1",
-    "vite-plugin-dts": "^4.5.4",
-    "vitest": "^4.1.2"
+    "typescript": "^6.0.3",
+    "vite": "8.4.0",
+    "vite-plugin-dts": "^5.1.2",
+    "vitest": "^5.1.2"
   }
 }

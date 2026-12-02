@@ -98,7 +98,7 @@ export function EntitySelect<T extends { id: number }>({ value, onChange, data, 
           rightSection={
             <ActionIcon
               variant="subtle"
-              color="gray"
+              c="gray"
               size="sm"
               onClick={() => {
                 combobox.resetSelectedOption();

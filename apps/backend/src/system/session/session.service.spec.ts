@@ -1,7 +1,7 @@
 import { Test, TestingModule } from "@nestjs/testing";
-import { SessionService } from "./session.service";
-import { UsersService } from "../users/users.service";
-import { ConfigService } from "../../config/config.service";
+import { SessionService } from "./session.service.js";
+import { UsersService } from "../users/users.service.js";
+import { ConfigService } from "../../config/config.service.js";
 
 describe("SessionService", () => {
   let sessionService: SessionService;

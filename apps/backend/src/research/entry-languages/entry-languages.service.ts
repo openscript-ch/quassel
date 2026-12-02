@@ -1,8 +1,8 @@
 import { EntityRepository, EntityManager, UniqueConstraintViolationException, FilterQuery } from "@mikro-orm/core";
 import { InjectRepository } from "@mikro-orm/nestjs";
 import { Injectable, UnprocessableEntityException } from "@nestjs/common";
-import { EntryLanguage } from "./entry-language.entity";
-import { EntryLanguageCreationDto, EntryLanguageMutationDto } from "./entry-language.dto";
+import { EntryLanguage } from "./entry-language.entity.js";
+import { EntryLanguageCreationDto, EntryLanguageMutationDto } from "./entry-language.dto.js";
 
 @Injectable()
 export class EntryLanguagesService {

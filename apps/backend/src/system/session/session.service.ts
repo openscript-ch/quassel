@@ -1,8 +1,8 @@
 import { Injectable, UnauthorizedException } from "@nestjs/common";
-import { UsersService } from "../users/users.service";
+import { UsersService } from "../users/users.service.js";
 import { bcryptVerify } from "hash-wasm";
-import { SessionCreationDto } from "./session.dto";
-import { ConfigService } from "../../config/config.service";
+import { SessionCreationDto } from "./session.dto.js";
+import { ConfigService } from "../../config/config.service.js";
 
 const INVALID_CREDENTIALS_EXCEPTION = new UnauthorizedException("Provided credentials are invalid", "Unauthorized");
 

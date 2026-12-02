@@ -1,11 +1,11 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete, Session, ForbiddenException } from "@nestjs/common";
-import { UsersService } from "./users.service";
+import { UsersService } from "./users.service.js";
 import { ApiOperation, ApiTags, ApiUnprocessableEntityResponse } from "@nestjs/swagger";
-import { Roles } from "./roles.decorator";
-import { UserRole } from "./user.entity";
-import { ErrorResponseDto } from "../../common/dto/error.dto";
-import { UserCreationDto, UserMutationDto, UserResponseDto } from "./user.dto";
-import { Serialize } from "../../common/decorators/serialize";
+import { Roles } from "./roles.decorator.js";
+import { UserRole } from "./user.entity.js";
+import { ErrorResponseDto } from "../../common/dto/error.dto.js";
+import { UserCreationDto, UserMutationDto, UserResponseDto } from "./user.dto.js";
+import { Serialize } from "../../common/decorators/serialize.js";
 import { Session as FastifySession } from "@fastify/secure-session";
 
 @ApiTags("Users")

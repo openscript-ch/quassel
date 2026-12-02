@@ -1,6 +1,6 @@
 import { Test, TestingModule } from "@nestjs/testing";
-import { LanguagesController } from "./languages.controller";
-import { LanguagesService } from "./languages.service";
+import { LanguagesController } from "./languages.controller.js";
+import { LanguagesService } from "./languages.service.js";
 
 describe("LanguagesController", () => {
   let controller: LanguagesController;

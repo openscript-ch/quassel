@@ -1,7 +1,7 @@
 import { ApiProperty, PartialType } from "@nestjs/swagger";
 import { Expose, Type } from "class-transformer";
 import { MinLength, IsNotEmpty, IsOptional } from "class-validator";
-import { ParticipantResponseDto } from "../../research/participants/participant.dto";
+import { ParticipantResponseDto } from "../../research/participants/participant.dto.js";
 
 class LanguageBaseDto {
   @ApiProperty({ example: "Deutsch", description: "The name of the language" })

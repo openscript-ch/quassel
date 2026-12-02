@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 import dts from "vite-plugin-dts";
 import react from "@vitejs/plugin-react";
 import svgr from "vite-plugin-svgr";
-import packageJson from "./package.json";
+import packageJson from "./package.json" with { type: "json" };
 
 export default defineConfig({
   build: {
@@ -13,8 +13,11 @@ export default defineConfig({
       name: packageJson.name,
       cssFileName: "style",
     },
-    rollupOptions: {
+    rolldownOptions: {
       external: ["react", "react-dom"],
+      watch: {
+        exclude: ["dist/**"],
+      },
       output: {
         globals: {
           dayjs: "dayjs",

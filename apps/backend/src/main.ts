@@ -1,13 +1,13 @@
-import "./instrument";
+import "./instrument.js";
 
 import { NestFactory, Reflector } from "@nestjs/core";
-import { AppModule } from "./app.module";
+import { AppModule } from "./app.module.js";
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
-import { version } from "../package.json";
+import packageJson from "../package.json" with { type: "json" };
 import { ClassSerializerInterceptor, ValidationPipe } from "@nestjs/common";
 import { FastifyAdapter, NestFastifyApplication } from "@nestjs/platform-fastify";
 import { fastifySecureSession } from "@fastify/secure-session";
-import { ConfigService } from "./config/config.service";
+import { ConfigService } from "./config/config.service.js";
 
 async function bootstrap() {
   const app = await NestFactory.create<NestFastifyApplication>(AppModule, new FastifyAdapter());
@@ -35,7 +35,11 @@ async function bootstrap() {
     },
   });
 
-  const config = new DocumentBuilder().setTitle("Quassel API").setVersion(version).setDescription("Gather language exposure data").build();
+  const config = new DocumentBuilder()
+    .setTitle("Quassel API")
+    .setVersion(packageJson.version)
+    .setDescription("Gather language exposure data")
+    .build();
   const document = SwaggerModule.createDocument(app, config);
 
   SwaggerModule.setup("api", app, document);

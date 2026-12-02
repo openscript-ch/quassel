@@ -8,60 +8,18 @@
       "columns": {
         "id": {
           "name": "id",
-          "type": "bigint",
-          "unsigned": false,
+          "type": "int4",
+          "unsigned": true,
           "autoincrement": true,
           "primary": true,
           "nullable": false,
-          "mappedType": "bigint"
-        },
-        "birthday": {
-          "name": "birthday",
-          "type": "timestamptz",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 6,
-          "mappedType": "datetime"
-        }
-      },
-      "name": "participant",
-      "schema": "public",
-      "indexes": [
-        {
-          "keyName": "participant_pkey",
-          "columnNames": [
-            "id"
-          ],
-          "composite": false,
-          "constraint": true,
-          "primary": true,
-          "unique": true
-        }
-      ],
-      "checks": [],
-      "foreignKeys": {},
-      "nativeEnums": {
-        "UserRole": {
-          "name": "UserRole",
-          "schema": "public",
-          "items": [
-            "ASSISTANT",
-            "ADMIN"
-          ]
-        }
-      }
-    },
-    {
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "serial",
-          "unsigned": false,
-          "autoincrement": true,
-          "primary": true,
-          "nullable": false,
+          "unique": false,
+          "length": null,
+          "precision": 32,
+          "scale": 0,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
           "mappedType": "integer"
         },
         "name": {
@@ -71,90 +29,30 @@
           "autoincrement": false,
           "primary": false,
           "nullable": false,
+          "unique": true,
           "length": 255,
-          "mappedType": "string"
-        },
-        "ietf_bcp47": {
-          "name": "ietf_bcp47",
-          "type": "varchar(50)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 50,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
           "mappedType": "string"
         },
         "participant_id": {
           "name": "participant_id",
-          "type": "bigint",
+          "type": "int8",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
+          "unique": false,
+          "length": null,
+          "precision": 64,
+          "scale": 0,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
           "mappedType": "bigint"
-        }
-      },
-      "name": "language",
-      "schema": "public",
-      "indexes": [
-        {
-          "keyName": "language_pkey",
-          "columnNames": [
-            "id"
-          ],
-          "composite": false,
-          "constraint": true,
-          "primary": true,
-          "unique": true
-        }
-      ],
-      "checks": [],
-      "foreignKeys": {
-        "language_participant_id_foreign": {
-          "constraintName": "language_participant_id_foreign",
-          "columnNames": [
-            "participant_id"
-          ],
-          "localTableName": "public.language",
-          "referencedColumnNames": [
-            "id"
-          ],
-          "referencedTableName": "public.participant",
-          "deleteRule": "set null",
-          "updateRule": "cascade"
-        }
-      },
-      "nativeEnums": {
-        "UserRole": {
-          "name": "UserRole",
-          "schema": "public",
-          "items": [
-            "ASSISTANT",
-            "ADMIN"
-          ]
-        }
-      }
-    },
-    {
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "serial",
-          "unsigned": false,
-          "autoincrement": true,
-          "primary": true,
-          "nullable": false,
-          "mappedType": "integer"
-        },
-        "name": {
-          "name": "name",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "length": 255,
-          "mappedType": "string"
         },
         "color": {
           "name": "color",
@@ -163,17 +61,14 @@
           "autoincrement": false,
           "primary": false,
           "nullable": true,
+          "unique": false,
           "length": 255,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
           "mappedType": "string"
-        },
-        "participant_id": {
-          "name": "participant_id",
-          "type": "bigint",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "bigint"
         }
       },
       "name": "carer",
@@ -184,43 +79,43 @@
             "name"
           ],
           "composite": false,
-          "keyName": "carer_name_unique",
           "constraint": true,
-          "primary": false,
-          "unique": true
+          "keyName": "carer_name_unique",
+          "unique": true,
+          "primary": false
         },
         {
-          "keyName": "carer_pkey",
           "columnNames": [
             "id"
           ],
           "composite": false,
-          "constraint": true,
-          "primary": true,
-          "unique": true
+          "constraint": false,
+          "keyName": "carer_pkey",
+          "unique": true,
+          "primary": true
         }
       ],
       "checks": [
         {
           "name": "carer_color_check",
-          "expression": "color ~* '^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$'",
-          "definition": "check ((color ~* '^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$'))",
-          "columnName": "color"
+          "columnName": "color",
+          "definition": "CHECK (((color)::text ~* '^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$'::text))",
+          "expression": "color ~* '^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$'::text"
         }
       ],
       "foreignKeys": {
         "carer_participant_id_foreign": {
+          "columnNames": [
+            "participant_id"
+          ],
           "constraintName": "carer_participant_id_foreign",
-          "columnNames": [
-            "participant_id"
-          ],
           "localTableName": "public.carer",
+          "referencedTableName": "public.participant",
           "referencedColumnNames": [
             "id"
           ],
-          "referencedTableName": "public.participant",
-          "deleteRule": "set null",
-          "updateRule": "cascade"
+          "updateRule": "cascade",
+          "deleteRule": "set null"
         }
       },
       "nativeEnums": {
@@ -232,195 +127,121 @@
             "ADMIN"
           ]
         }
-      }
+      },
+      "comment": null
     },
     {
       "columns": {
         "id": {
           "name": "id",
-          "type": "serial",
-          "unsigned": false,
+          "type": "int4",
+          "unsigned": true,
           "autoincrement": true,
           "primary": true,
           "nullable": false,
+          "unique": false,
+          "length": null,
+          "precision": 32,
+          "scale": 0,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
           "mappedType": "integer"
         },
         "started_at": {
           "name": "started_at",
-          "type": "timestamptz",
+          "type": "time(6)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": false,
+          "unique": false,
           "length": 6,
-          "mappedType": "datetime"
-        },
-        "ended_at": {
-          "name": "ended_at",
-          "type": "timestamptz",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "length": 6,
-          "mappedType": "datetime"
-        },
-        "title": {
-          "name": "title",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "length": 255,
-          "mappedType": "string"
-        },
-        "remark": {
-          "name": "remark",
-          "type": "text",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "mappedType": "text"
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamptz",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "length": 6,
-          "default": "now()",
-          "mappedType": "datetime"
-        },
-        "completed_at": {
-          "name": "completed_at",
-          "type": "timestamptz",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "length": 6,
-          "mappedType": "datetime"
-        },
-        "participant_id": {
-          "name": "participant_id",
-          "type": "bigint",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "bigint"
-        }
-      },
-      "name": "questionnaire",
-      "schema": "public",
-      "indexes": [
-        {
-          "keyName": "questionnaire_pkey",
-          "columnNames": [
-            "id"
-          ],
-          "composite": false,
-          "constraint": true,
-          "primary": true,
-          "unique": true
-        }
-      ],
-      "checks": [],
-      "foreignKeys": {
-        "questionnaire_participant_id_foreign": {
-          "constraintName": "questionnaire_participant_id_foreign",
-          "columnNames": [
-            "participant_id"
-          ],
-          "localTableName": "public.questionnaire",
-          "referencedColumnNames": [
-            "id"
-          ],
-          "referencedTableName": "public.participant",
-          "updateRule": "cascade"
-        }
-      },
-      "nativeEnums": {
-        "UserRole": {
-          "name": "UserRole",
-          "schema": "public",
-          "items": [
-            "ASSISTANT",
-            "ADMIN"
-          ]
-        }
-      }
-    },
-    {
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "serial",
-          "unsigned": false,
-          "autoincrement": true,
-          "primary": true,
-          "nullable": false,
-          "mappedType": "integer"
-        },
-        "started_at": {
-          "name": "started_at",
-          "type": "time",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "length": 6,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
           "mappedType": "time"
         },
         "ended_at": {
           "name": "ended_at",
-          "type": "time",
+          "type": "time(6)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": false,
+          "unique": false,
           "length": 6,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
           "mappedType": "time"
         },
         "weekday": {
           "name": "weekday",
-          "type": "smallint",
+          "type": "int2",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": false,
+          "unique": false,
+          "length": null,
+          "precision": 16,
+          "scale": 0,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
           "mappedType": "smallint"
         },
         "weekly_recurring": {
           "name": "weekly_recurring",
-          "type": "smallint",
+          "type": "int2",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": false,
+          "unique": false,
+          "length": null,
+          "precision": 16,
+          "scale": 0,
           "default": "1",
+          "comment": null,
+          "enumItems": [],
           "mappedType": "smallint"
         },
         "questionnaire_id": {
           "name": "questionnaire_id",
-          "type": "int",
+          "type": "int4",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
+          "unique": false,
+          "length": null,
+          "precision": 32,
+          "scale": 0,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
           "mappedType": "integer"
         },
         "carer_id": {
           "name": "carer_id",
-          "type": "int",
+          "type": "int4",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": false,
+          "unique": false,
+          "length": null,
+          "precision": 32,
+          "scale": 0,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
           "mappedType": "integer"
         }
       },
@@ -428,55 +249,56 @@
       "schema": "public",
       "indexes": [
         {
-          "keyName": "entry_pkey",
           "columnNames": [
             "id"
           ],
           "composite": false,
-          "constraint": true,
-          "primary": true,
-          "unique": true
+          "constraint": false,
+          "keyName": "entry_pkey",
+          "unique": true,
+          "primary": true
         }
       ],
       "checks": [
         {
           "name": "entry_weekday_check",
-          "expression": "weekday >= 0 AND weekday < 7",
-          "definition": "check ((weekday >= 0 AND weekday < 7))",
-          "columnName": "weekday"
+          "columnName": "weekday",
+          "definition": "CHECK (((weekday >= 0) AND (weekday < 7)))",
+          "expression": "(weekday >= 0) AND (weekday < 7)"
         },
         {
           "name": "entry_weekly_recurring_check",
-          "expression": "weekly_recurring >= 1",
-          "definition": "check ((weekly_recurring >= 1))",
-          "columnName": "weekly_recurring"
+          "columnName": "weekly_recurring",
+          "definition": "CHECK ((weekly_recurring >= 1))",
+          "expression": "weekly_recurring >= 1"
         }
       ],
       "foreignKeys": {
-        "entry_questionnaire_id_foreign": {
-          "constraintName": "entry_questionnaire_id_foreign",
-          "columnNames": [
-            "questionnaire_id"
-          ],
-          "localTableName": "public.entry",
-          "referencedColumnNames": [
-            "id"
-          ],
-          "referencedTableName": "public.questionnaire",
-          "deleteRule": "cascade",
-          "updateRule": "cascade"
-        },
         "entry_carer_id_foreign": {
-          "constraintName": "entry_carer_id_foreign",
           "columnNames": [
             "carer_id"
           ],
+          "constraintName": "entry_carer_id_foreign",
           "localTableName": "public.entry",
+          "referencedTableName": "public.carer",
           "referencedColumnNames": [
             "id"
           ],
-          "referencedTableName": "public.carer",
-          "updateRule": "cascade"
+          "updateRule": "cascade",
+          "deleteRule": "no action"
+        },
+        "entry_questionnaire_id_foreign": {
+          "columnNames": [
+            "questionnaire_id"
+          ],
+          "constraintName": "entry_questionnaire_id_foreign",
+          "localTableName": "public.entry",
+          "referencedTableName": "public.questionnaire",
+          "referencedColumnNames": [
+            "id"
+          ],
+          "updateRule": "cascade",
+          "deleteRule": "cascade"
         }
       },
       "nativeEnums": {
@@ -488,44 +310,73 @@
             "ADMIN"
           ]
         }
-      }
+      },
+      "comment": null
     },
     {
       "columns": {
         "id": {
           "name": "id",
-          "type": "serial",
-          "unsigned": false,
+          "type": "int4",
+          "unsigned": true,
           "autoincrement": true,
           "primary": true,
           "nullable": false,
+          "unique": false,
+          "length": null,
+          "precision": 32,
+          "scale": 0,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
           "mappedType": "integer"
         },
         "ratio": {
           "name": "ratio",
-          "type": "smallint",
+          "type": "int2",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": false,
+          "unique": false,
+          "length": null,
+          "precision": 16,
+          "scale": 0,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
           "mappedType": "smallint"
         },
         "language_id": {
           "name": "language_id",
-          "type": "int",
+          "type": "int4",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": false,
+          "unique": false,
+          "length": null,
+          "precision": 32,
+          "scale": 0,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
           "mappedType": "integer"
         },
         "entry_id": {
           "name": "entry_id",
-          "type": "int",
+          "type": "int4",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
+          "unique": false,
+          "length": null,
+          "precision": 32,
+          "scale": 0,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
           "mappedType": "integer"
         }
       },
@@ -533,49 +384,50 @@
       "schema": "public",
       "indexes": [
         {
-          "keyName": "entry_language_pkey",
           "columnNames": [
             "id"
           ],
           "composite": false,
-          "constraint": true,
-          "primary": true,
-          "unique": true
+          "constraint": false,
+          "keyName": "entry_language_pkey",
+          "unique": true,
+          "primary": true
         }
       ],
       "checks": [
         {
           "name": "entry_language_ratio_check",
-          "expression": "ratio > 0 AND ratio <= 100",
-          "definition": "check ((ratio > 0 AND ratio <= 100))",
-          "columnName": "ratio"
+          "columnName": "ratio",
+          "definition": "CHECK (((ratio > 0) AND (ratio <= 100)))",
+          "expression": "(ratio > 0) AND (ratio <= 100)"
         }
       ],
       "foreignKeys": {
-        "entry_language_language_id_foreign": {
-          "constraintName": "entry_language_language_id_foreign",
-          "columnNames": [
-            "language_id"
-          ],
-          "localTableName": "public.entry_language",
-          "referencedColumnNames": [
-            "id"
-          ],
-          "referencedTableName": "public.language",
-          "updateRule": "cascade"
-        },
         "entry_language_entry_id_foreign": {
-          "constraintName": "entry_language_entry_id_foreign",
           "columnNames": [
             "entry_id"
           ],
+          "constraintName": "entry_language_entry_id_foreign",
           "localTableName": "public.entry_language",
+          "referencedTableName": "public.entry",
           "referencedColumnNames": [
             "id"
           ],
-          "referencedTableName": "public.entry",
-          "deleteRule": "cascade",
-          "updateRule": "cascade"
+          "updateRule": "cascade",
+          "deleteRule": "cascade"
+        },
+        "entry_language_language_id_foreign": {
+          "columnNames": [
+            "language_id"
+          ],
+          "constraintName": "entry_language_language_id_foreign",
+          "localTableName": "public.entry_language",
+          "referencedTableName": "public.language",
+          "referencedColumnNames": [
+            "id"
+          ],
+          "updateRule": "cascade",
+          "deleteRule": "no action"
         }
       },
       "nativeEnums": {
@@ -587,42 +439,165 @@
             "ADMIN"
           ]
         }
-      }
+      },
+      "comment": null
     },
     {
       "columns": {
         "id": {
           "name": "id",
-          "type": "serial",
-          "unsigned": false,
+          "type": "int4",
+          "unsigned": true,
           "autoincrement": true,
           "primary": true,
           "nullable": false,
+          "unique": false,
+          "length": null,
+          "precision": 32,
+          "scale": 0,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
           "mappedType": "integer"
         },
-        "title": {
-          "name": "title",
+        "name": {
+          "name": "name",
           "type": "varchar(255)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": false,
+          "unique": false,
           "length": 255,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "string"
+        },
+        "participant_id": {
+          "name": "participant_id",
+          "type": "int8",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "unique": false,
+          "length": null,
+          "precision": 64,
+          "scale": 0,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "bigint"
+        },
+        "ietf_bcp47": {
+          "name": "ietf_bcp47",
+          "type": "varchar(50)",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "unique": false,
+          "length": 50,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
           "mappedType": "string"
         }
       },
-      "name": "study",
+      "name": "language",
       "schema": "public",
       "indexes": [
         {
-          "keyName": "study_pkey",
           "columnNames": [
             "id"
           ],
           "composite": false,
-          "constraint": true,
+          "constraint": false,
+          "keyName": "language_pkey",
+          "unique": true,
+          "primary": true
+        }
+      ],
+      "checks": [],
+      "foreignKeys": {
+        "language_participant_id_foreign": {
+          "columnNames": [
+            "participant_id"
+          ],
+          "constraintName": "language_participant_id_foreign",
+          "localTableName": "public.language",
+          "referencedTableName": "public.participant",
+          "referencedColumnNames": [
+            "id"
+          ],
+          "updateRule": "cascade",
+          "deleteRule": "set null"
+        }
+      },
+      "nativeEnums": {
+        "UserRole": {
+          "name": "UserRole",
+          "schema": "public",
+          "items": [
+            "ASSISTANT",
+            "ADMIN"
+          ]
+        }
+      },
+      "comment": null
+    },
+    {
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "int8",
+          "unsigned": true,
+          "autoincrement": true,
           "primary": true,
-          "unique": true
+          "nullable": false,
+          "unique": false,
+          "length": null,
+          "precision": 64,
+          "scale": 0,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "bigint"
+        },
+        "birthday": {
+          "name": "birthday",
+          "type": "timestamptz(6)",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "unique": false,
+          "length": 6,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "datetime"
+        }
+      },
+      "name": "participant",
+      "schema": "public",
+      "indexes": [
+        {
+          "columnNames": [
+            "id"
+          ],
+          "composite": false,
+          "constraint": false,
+          "keyName": "participant_pkey",
+          "unique": true,
+          "primary": true
         }
       ],
       "checks": [],
@@ -636,71 +611,168 @@
             "ADMIN"
           ]
         }
-      }
+      },
+      "comment": null
     },
     {
       "columns": {
-        "study_id": {
-          "name": "study_id",
-          "type": "int",
+        "id": {
+          "name": "id",
+          "type": "int4",
+          "unsigned": true,
+          "autoincrement": true,
+          "primary": true,
+          "nullable": false,
+          "unique": false,
+          "length": null,
+          "precision": 32,
+          "scale": 0,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "integer"
+        },
+        "started_at": {
+          "name": "started_at",
+          "type": "timestamptz(6)",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": false,
-          "mappedType": "integer"
+          "unique": false,
+          "length": 6,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "datetime"
+        },
+        "ended_at": {
+          "name": "ended_at",
+          "type": "timestamptz(6)",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": false,
+          "unique": false,
+          "length": 6,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "datetime"
+        },
+        "title": {
+          "name": "title",
+          "type": "varchar(255)",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": false,
+          "unique": false,
+          "length": 255,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "string"
+        },
+        "remark": {
+          "name": "remark",
+          "type": "text",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "unique": false,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "text"
         },
         "participant_id": {
           "name": "participant_id",
-          "type": "bigint",
+          "type": "int8",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": false,
+          "unique": false,
+          "length": null,
+          "precision": 64,
+          "scale": 0,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
           "mappedType": "bigint"
+        },
+        "completed_at": {
+          "name": "completed_at",
+          "type": "timestamptz(6)",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "unique": false,
+          "length": 6,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "datetime"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamptz(6)",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": false,
+          "unique": false,
+          "length": 6,
+          "precision": null,
+          "scale": null,
+          "default": "now()",
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "datetime"
         }
       },
-      "name": "study_participants",
+      "name": "questionnaire",
       "schema": "public",
       "indexes": [
         {
-          "keyName": "study_participants_pkey",
           "columnNames": [
-            "study_id",
-            "participant_id"
+            "id"
           ],
-          "composite": true,
-          "constraint": true,
-          "primary": true,
-          "unique": true
+          "composite": false,
+          "constraint": false,
+          "keyName": "questionnaire_pkey",
+          "unique": true,
+          "primary": true
         }
       ],
       "checks": [],
       "foreignKeys": {
-        "study_participants_study_id_foreign": {
-          "constraintName": "study_participants_study_id_foreign",
-          "columnNames": [
-            "study_id"
-          ],
-          "localTableName": "public.study_participants",
-          "referencedColumnNames": [
-            "id"
-          ],
-          "referencedTableName": "public.study",
-          "deleteRule": "cascade",
-          "updateRule": "cascade"
-        },
-        "study_participants_participant_id_foreign": {
-          "constraintName": "study_participants_participant_id_foreign",
+        "questionnaire_participant_id_foreign": {
           "columnNames": [
             "participant_id"
           ],
-          "localTableName": "public.study_participants",
+          "constraintName": "questionnaire_participant_id_foreign",
+          "localTableName": "public.questionnaire",
+          "referencedTableName": "public.participant",
           "referencedColumnNames": [
             "id"
           ],
-          "referencedTableName": "public.participant",
-          "deleteRule": "cascade",
-          "updateRule": "cascade"
+          "updateRule": "cascade",
+          "deleteRule": "no action"
         }
       },
       "nativeEnums": {
@@ -712,17 +784,179 @@
             "ADMIN"
           ]
         }
-      }
+      },
+      "comment": null
     },
     {
       "columns": {
         "id": {
           "name": "id",
-          "type": "serial",
-          "unsigned": false,
+          "type": "int4",
+          "unsigned": true,
           "autoincrement": true,
           "primary": true,
           "nullable": false,
+          "unique": false,
+          "length": null,
+          "precision": 32,
+          "scale": 0,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "integer"
+        },
+        "title": {
+          "name": "title",
+          "type": "varchar(255)",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": false,
+          "unique": false,
+          "length": 255,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "string"
+        }
+      },
+      "name": "study",
+      "schema": "public",
+      "indexes": [
+        {
+          "columnNames": [
+            "id"
+          ],
+          "composite": false,
+          "constraint": false,
+          "keyName": "study_pkey",
+          "unique": true,
+          "primary": true
+        }
+      ],
+      "checks": [],
+      "foreignKeys": {},
+      "nativeEnums": {
+        "UserRole": {
+          "name": "UserRole",
+          "schema": "public",
+          "items": [
+            "ASSISTANT",
+            "ADMIN"
+          ]
+        }
+      },
+      "comment": null
+    },
+    {
+      "columns": {
+        "study_id": {
+          "name": "study_id",
+          "type": "int4",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": true,
+          "nullable": false,
+          "unique": false,
+          "length": null,
+          "precision": 32,
+          "scale": 0,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "integer"
+        },
+        "participant_id": {
+          "name": "participant_id",
+          "type": "int8",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": true,
+          "nullable": false,
+          "unique": false,
+          "length": null,
+          "precision": 64,
+          "scale": 0,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "bigint"
+        }
+      },
+      "name": "study_participants",
+      "schema": "public",
+      "indexes": [
+        {
+          "columnNames": [
+            "study_id",
+            "participant_id"
+          ],
+          "composite": true,
+          "constraint": false,
+          "keyName": "study_participants_pkey",
+          "unique": true,
+          "primary": true
+        }
+      ],
+      "checks": [],
+      "foreignKeys": {
+        "study_participants_participant_id_foreign": {
+          "columnNames": [
+            "participant_id"
+          ],
+          "constraintName": "study_participants_participant_id_foreign",
+          "localTableName": "public.study_participants",
+          "referencedTableName": "public.participant",
+          "referencedColumnNames": [
+            "id"
+          ],
+          "updateRule": "cascade",
+          "deleteRule": "cascade"
+        },
+        "study_participants_study_id_foreign": {
+          "columnNames": [
+            "study_id"
+          ],
+          "constraintName": "study_participants_study_id_foreign",
+          "localTableName": "public.study_participants",
+          "referencedTableName": "public.study",
+          "referencedColumnNames": [
+            "id"
+          ],
+          "updateRule": "cascade",
+          "deleteRule": "cascade"
+        }
+      },
+      "nativeEnums": {
+        "UserRole": {
+          "name": "UserRole",
+          "schema": "public",
+          "items": [
+            "ASSISTANT",
+            "ADMIN"
+          ]
+        }
+      },
+      "comment": null
+    },
+    {
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "int4",
+          "unsigned": true,
+          "autoincrement": true,
+          "primary": true,
+          "nullable": false,
+          "unique": false,
+          "length": null,
+          "precision": 32,
+          "scale": 0,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
           "mappedType": "integer"
         },
         "email": {
@@ -732,7 +966,13 @@
           "autoincrement": false,
           "primary": false,
           "nullable": false,
+          "unique": true,
           "length": 255,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
           "mappedType": "string"
         },
         "password": {
@@ -742,7 +982,13 @@
           "autoincrement": false,
           "primary": false,
           "nullable": false,
+          "unique": false,
           "length": 255,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
           "mappedType": "string"
         },
         "role": {
@@ -752,13 +998,18 @@
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "nativeEnumName": "UserRole",
+          "unique": false,
+          "length": null,
+          "precision": null,
+          "scale": null,
           "default": "'ASSISTANT'",
+          "comment": null,
           "enumItems": [
             "ASSISTANT",
             "ADMIN"
           ],
-          "mappedType": "enum"
+          "mappedType": "unknown",
+          "nativeEnumName": "UserRole"
         }
       },
       "name": "user",
@@ -769,20 +1020,20 @@
             "email"
           ],
           "composite": false,
-          "keyName": "user_email_unique",
           "constraint": true,
-          "primary": false,
-          "unique": true
+          "keyName": "user_email_unique",
+          "unique": true,
+          "primary": false
         },
         {
-          "keyName": "user_pkey",
           "columnNames": [
             "id"
           ],
           "composite": false,
-          "constraint": true,
-          "primary": true,
-          "unique": true
+          "constraint": false,
+          "keyName": "user_pkey",
+          "unique": true,
+          "primary": true
         }
       ],
       "checks": [],
@@ -796,7 +1047,8 @@
             "ADMIN"
           ]
         }
-      }
+      },
+      "comment": null
     }
   ],
   "nativeEnums": {

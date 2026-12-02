@@ -1,7 +1,8 @@
-import { Collection, Entity, ManyToOne, OneToMany, Property, Formula } from "@mikro-orm/core";
-import { BaseEntity } from "../../common/entities/base.entity";
-import { Participant } from "../../research/participants/participant.entity";
-import { EntryLanguage } from "../../research/entry-languages/entry-language.entity";
+import { Collection } from "@mikro-orm/core";
+import { Entity, Property, ManyToOne, OneToMany, Formula } from "@mikro-orm/decorators/legacy";
+import { BaseEntity } from "../../common/entities/base.entity.js";
+import type { Participant } from "../../research/participants/participant.entity.js";
+import { EntryLanguage } from "../../research/entry-languages/entry-language.entity.js";
 
 @Entity()
 export class Language extends BaseEntity {

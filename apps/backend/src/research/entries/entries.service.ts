@@ -1,8 +1,8 @@
 import { EntityRepository, FilterQuery } from "@mikro-orm/core";
 import { InjectRepository } from "@mikro-orm/nestjs";
 import { Injectable } from "@nestjs/common";
-import { EntryCreationDto, EntryUpdateDto } from "./entry.dto";
-import { Entry } from "./entry.entity";
+import { EntryCreationDto, EntryUpdateDto } from "./entry.dto.js";
+import { Entry } from "./entry.entity.js";
 import { EntityManager, raw } from "@mikro-orm/postgresql";
 
 @Injectable()

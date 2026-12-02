@@ -1,7 +1,7 @@
 import { Test, TestingModule } from "@nestjs/testing";
-import { ParticipantsService } from "./participants.service";
+import { ParticipantsService } from "./participants.service.js";
 import { getRepositoryToken } from "@mikro-orm/nestjs";
-import { Participant } from "./participant.entity";
+import { Participant } from "./participant.entity.js";
 import { EntityManager } from "@mikro-orm/core";
 
 describe("ParticipantsService", () => {

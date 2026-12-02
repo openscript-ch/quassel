@@ -1,7 +1,7 @@
 import { Test, TestingModule } from "@nestjs/testing";
-import { EntriesService } from "./entries.service";
+import { EntriesService } from "./entries.service.js";
 import { getRepositoryToken } from "@mikro-orm/nestjs";
-import { Entry } from "./entry.entity";
+import { Entry } from "./entry.entity.js";
 import { EntityManager } from "@mikro-orm/postgresql";
 
 describe("EntriesService", () => {

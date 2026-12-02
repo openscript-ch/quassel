@@ -1,8 +1,8 @@
 import { Body, Controller, Delete, Post } from "@nestjs/common";
 import { ApiOperation } from "@nestjs/swagger";
-import { Serialize } from "../../common/decorators/serialize";
-import { StudyParticipantMutationDto, StudyParticipantResponseDto } from "./study-participants.dto";
-import { StudyParticipantsService } from "./study-participants.service";
+import { Serialize } from "../../common/decorators/serialize.js";
+import { StudyParticipantMutationDto, StudyParticipantResponseDto } from "./study-participants.dto.js";
+import { StudyParticipantsService } from "./study-participants.service.js";
 
 @Controller("study-participants")
 export class StudyParticipantsController {

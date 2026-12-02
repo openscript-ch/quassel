@@ -1,7 +1,7 @@
 import { Test, TestingModule } from "@nestjs/testing";
-import { UsersService } from "./users.service";
+import { UsersService } from "./users.service.js";
 import { getRepositoryToken } from "@mikro-orm/nestjs";
-import { User } from "./user.entity";
+import { User } from "./user.entity.js";
 import { EntityManager } from "@mikro-orm/core";
 import { MikroORM } from "@mikro-orm/postgresql";
 
@@ -18,7 +18,7 @@ const userArray = [
   },
 ];
 const firstUser = userArray[0];
-MikroORM.initSync({ dbName: ":memory:", entities: [User] });
+new MikroORM({ dbName: ":memory:", entities: [User] });
 
 describe("UsersService", () => {
   let service: UsersService;

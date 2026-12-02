@@ -1,18 +1,18 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from "@nestjs/common";
 import { ApiTags, ApiOperation, ApiUnprocessableEntityResponse, ApiQuery } from "@nestjs/swagger";
-import { ErrorResponseDto } from "../../common/dto/error.dto";
-import { Roles } from "../../system/users/roles.decorator";
-import { UserRole } from "../../system/users/user.entity";
-import { QuestionnairesService } from "./questionnaires.service";
+import { ErrorResponseDto } from "../../common/dto/error.dto.js";
+import { Roles } from "../../system/users/roles.decorator.js";
+import { UserRole } from "../../system/users/user.entity.js";
+import { QuestionnairesService } from "./questionnaires.service.js";
 import {
   QuestionnaireCreationDto,
   QuestionnaireResponseDto,
   QuestionnaireMutationDto,
   QuestionnaireDetailResponseDto,
   QuestionnaireSortableField,
-} from "./questionnaire.dto";
-import { Serialize } from "../../common/decorators/serialize";
-import { SortOrder } from "../../common/dto/sort.dto";
+} from "./questionnaire.dto.js";
+import { Serialize } from "../../common/decorators/serialize.js";
+import { SortOrder } from "../../common/dto/sort.dto.js";
 
 @ApiTags("Questionnaires")
 @Controller("questionnaires")

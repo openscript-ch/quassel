@@ -1,7 +1,7 @@
 import { Test, TestingModule } from "@nestjs/testing";
-import { UsersController } from "./users.controller";
-import { UserCreationDto } from "./user.dto";
-import { UsersService } from "./users.service";
+import { UsersController } from "./users.controller.js";
+import { UserCreationDto } from "./user.dto.js";
+import { UsersService } from "./users.service.js";
 
 const createUserDto: UserCreationDto = {
   email: "hans@example.com",
