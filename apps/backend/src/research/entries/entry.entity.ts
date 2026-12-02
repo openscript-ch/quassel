@@ -1,4 +1,4 @@
-import { Cascade, Collection, Opt } from "@mikro-orm/core";
+import { Cascade, Collection, Opt, quote } from "@mikro-orm/core";
 import { Entity, ManyToOne, OneToMany, Property, Check } from "@mikro-orm/decorators/legacy";
 import { BaseEntity } from "../../common/entities/base.entity.js";
 import { Carer } from "../../defaults/carers/carer.entity.js";
@@ -17,11 +17,11 @@ export class Entry extends BaseEntity {
    * Sunday is 0 (like in JS)
    */
   @Property({ columnType: "smallint" })
-  @Check<Entry>({ expression: (columns) => `${columns.weekday} >= 0 AND ${columns.weekday} < 7` })
+  @Check<Entry>({ expression: (columns) => quote`${columns.weekday} >= 0 AND ${columns.weekday} < 7` })
   weekday!: number;
 
   @Property({ default: 1, columnType: "smallint" })
-  @Check<Entry>({ expression: (columns) => `${columns.weeklyRecurring} >= 1` })
+  @Check<Entry>({ expression: (columns) => quote`${columns.weeklyRecurring} >= 1` })
   weeklyRecurring!: number & Opt;
 
   @ManyToOne({ cascade: [Cascade.ALL], deleteRule: "cascade", updateRule: "cascade" })
