@@ -529,6 +529,56 @@ export interface components {
              */
             expiresAt: number;
         };
+        TerminusHealthIndicatorResult: {
+            /**
+             * @description The status of this health indicator
+             * @enum {string}
+             */
+            status: "up" | "degraded" | "down";
+            /** @description Time the health indicator took to respond, in ms */
+            responseTime?: number;
+            /** @description Whether this result was served from the cache */
+            cachedResponse?: boolean;
+        };
+        TerminusHealthCheckResult: {
+            /**
+             * @example ok
+             * @enum {string}
+             */
+            status: "error" | "ok" | "degraded" | "shutting_down";
+            /**
+             * @example {
+             *       "database": {
+             *         "status": "up",
+             *         "responseTime": 12
+             *       }
+             *     }
+             */
+            info?: {
+                [key: string]: components["schemas"]["TerminusHealthIndicatorResult"] & {
+                    [key: string]: unknown;
+                };
+            } | null;
+            /** @example {} */
+            error?: {
+                [key: string]: components["schemas"]["TerminusHealthIndicatorResult"] & {
+                    [key: string]: unknown;
+                };
+            } | null;
+            /**
+             * @example {
+             *       "database": {
+             *         "status": "up",
+             *         "responseTime": 12
+             *       }
+             *     }
+             */
+            details: {
+                [key: string]: components["schemas"]["TerminusHealthIndicatorResult"] & {
+                    [key: string]: unknown;
+                };
+            };
+        };
         /** @enum {string} */
         ExportType: "csv" | "sql";
         CarerCreationDto: {
@@ -1229,41 +1279,23 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
-                        /** @example ok */
-                        status?: string;
-                        /** @example {
-                         *       "database": {
-                         *         "status": "up"
-                         *       }
-                         *     } */
-                        info?: {
-                            [key: string]: {
-                                status: string;
-                            } & {
-                                [key: string]: unknown;
-                            };
-                        } | null;
+                        /**
+                         * @example ok
+                         * @enum {unknown}
+                         */
+                        status?: "ok" | "degraded";
                         /** @example {} */
-                        error?: {
-                            [key: string]: {
-                                status: string;
-                            } & {
-                                [key: string]: unknown;
-                            };
-                        } | null;
-                        /** @example {
+                        error?: unknown;
+                        /**
+                         * @example {
                          *       "database": {
-                         *         "status": "up"
+                         *         "status": "up",
+                         *         "responseTime": 12
                          *       }
-                         *     } */
-                        details?: {
-                            [key: string]: {
-                                status: string;
-                            } & {
-                                [key: string]: unknown;
-                            };
-                        };
-                    };
+                         *     }
+                         */
+                        details?: unknown;
+                    } & components["schemas"]["TerminusHealthCheckResult"];
                 };
             };
             /** @description The Health Check is not successful */
@@ -1273,50 +1305,36 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
-                        /** @example error */
-                        status?: string;
-                        /** @example {
-                         *       "database": {
-                         *         "status": "up"
-                         *       }
-                         *     } */
-                        info?: {
-                            [key: string]: {
-                                status: string;
-                            } & {
-                                [key: string]: unknown;
-                            };
-                        } | null;
-                        /** @example {
+                        /**
+                         * @example error
+                         * @enum {unknown}
+                         */
+                        status?: "error" | "shutting_down";
+                        /**
+                         * @example {
                          *       "redis": {
                          *         "status": "down",
-                         *         "message": "Could not connect"
+                         *         "message": "Could not connect",
+                         *         "responseTime": 3005
                          *       }
-                         *     } */
-                        error?: {
-                            [key: string]: {
-                                status: string;
-                            } & {
-                                [key: string]: unknown;
-                            };
-                        } | null;
-                        /** @example {
+                         *     }
+                         */
+                        error?: unknown;
+                        /**
+                         * @example {
                          *       "database": {
-                         *         "status": "up"
+                         *         "status": "up",
+                         *         "responseTime": 12
                          *       },
                          *       "redis": {
                          *         "status": "down",
-                         *         "message": "Could not connect"
+                         *         "message": "Could not connect",
+                         *         "responseTime": 3005
                          *       }
-                         *     } */
-                        details?: {
-                            [key: string]: {
-                                status: string;
-                            } & {
-                                [key: string]: unknown;
-                            };
-                        };
-                    };
+                         *     }
+                         */
+                        details?: unknown;
+                    } & components["schemas"]["TerminusHealthCheckResult"];
                 };
             };
         };
@@ -2335,16 +2353,23 @@ export interface operations {
         };
     };
 }
+type FlattenedDeepRequired<T> = {
+    [K in keyof T]-?: FlattenedDeepRequired<T[K] extends unknown[] | undefined | null ? Extract<T[K], unknown[]>[number] : T[K]>;
+};
 type ReadonlyArray<T> = [
     Exclude<T, undefined>
 ] extends [
     unknown[]
 ] ? Readonly<Exclude<T, undefined>> : Readonly<Exclude<T, undefined>[]>;
-export const userCreationDtoRoleValues: ReadonlyArray<components["schemas"]["UserCreationDto"]["role"]> = ["ASSISTANT", "ADMIN"];
-export const userResponseDtoRoleValues: ReadonlyArray<components["schemas"]["UserResponseDto"]["role"]> = ["ASSISTANT", "ADMIN"];
-export const userMutationDtoRoleValues: ReadonlyArray<components["schemas"]["UserMutationDto"]["role"]> = ["ASSISTANT", "ADMIN"];
-export const sessionResponseDtoRoleValues: ReadonlyArray<components["schemas"]["SessionResponseDto"]["role"]> = ["ASSISTANT", "ADMIN"];
-export const exportTypeValues: ReadonlyArray<components["schemas"]["ExportType"]> = ["csv", "sql"];
-export const participantSortableFieldValues: ReadonlyArray<components["schemas"]["ParticipantSortableField"]> = ["id", "birthday"];
-export const sortOrderValues: ReadonlyArray<components["schemas"]["SortOrder"]> = ["ASC", "DESC"];
-export const questionnaireSortableFieldValues: ReadonlyArray<components["schemas"]["QuestionnaireSortableField"]> = ["createdAt", "completedAt"];
+export const pathsHealthGetResponses200ContentApplicationJsonStatusValues: ReadonlyArray<FlattenedDeepRequired<paths>["/health"]["get"]["responses"]["200"]["content"]["application/json"]["status"]> = ["ok", "degraded"];
+export const pathsHealthGetResponses503ContentApplicationJsonStatusValues: ReadonlyArray<FlattenedDeepRequired<paths>["/health"]["get"]["responses"]["503"]["content"]["application/json"]["status"]> = ["error", "shutting_down"];
+export const userCreationDtoRoleValues: ReadonlyArray<FlattenedDeepRequired<components>["schemas"]["UserCreationDto"]["role"]> = ["ASSISTANT", "ADMIN"];
+export const userResponseDtoRoleValues: ReadonlyArray<FlattenedDeepRequired<components>["schemas"]["UserResponseDto"]["role"]> = ["ASSISTANT", "ADMIN"];
+export const userMutationDtoRoleValues: ReadonlyArray<FlattenedDeepRequired<components>["schemas"]["UserMutationDto"]["role"]> = ["ASSISTANT", "ADMIN"];
+export const sessionResponseDtoRoleValues: ReadonlyArray<FlattenedDeepRequired<components>["schemas"]["SessionResponseDto"]["role"]> = ["ASSISTANT", "ADMIN"];
+export const terminusHealthIndicatorResultStatusValues: ReadonlyArray<FlattenedDeepRequired<components>["schemas"]["TerminusHealthIndicatorResult"]["status"]> = ["up", "degraded", "down"];
+export const terminusHealthCheckResultStatusValues: ReadonlyArray<FlattenedDeepRequired<components>["schemas"]["TerminusHealthCheckResult"]["status"]> = ["error", "ok", "degraded", "shutting_down"];
+export const exportTypeValues: ReadonlyArray<FlattenedDeepRequired<components>["schemas"]["ExportType"]> = ["csv", "sql"];
+export const participantSortableFieldValues: ReadonlyArray<FlattenedDeepRequired<components>["schemas"]["ParticipantSortableField"]> = ["id", "birthday"];
+export const sortOrderValues: ReadonlyArray<FlattenedDeepRequired<components>["schemas"]["SortOrder"]> = ["ASC", "DESC"];
+export const questionnaireSortableFieldValues: ReadonlyArray<FlattenedDeepRequired<components>["schemas"]["QuestionnaireSortableField"]> = ["createdAt", "completedAt"];

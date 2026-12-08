@@ -34,7 +34,7 @@ export class EntryResponseDto extends EntryBaseDto {
 
   @Type(() => CarerResponseDto)
   @Expose()
-  carer: CarerResponseDto;
+  carer: Exclude<CarerResponseDto, "participant">;
 
   @Type(() => EntryLanguageResponseDto)
   @Expose()
@@ -56,7 +56,7 @@ export class EntryUpdateDto extends PartialType(EntryMutationDto) {}
 export class EntryTemplateDto {
   @Type(() => CarerResponseDto)
   @Expose()
-  carer: CarerResponseDto;
+  carer: Exclude<CarerResponseDto, "participant">;
 
   @Type(() => EntryLanguageResponseDto)
   @Expose()

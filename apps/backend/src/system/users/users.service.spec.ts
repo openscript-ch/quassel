@@ -4,6 +4,7 @@ import { getRepositoryToken } from "@mikro-orm/nestjs";
 import { User } from "./user.entity.js";
 import { EntityManager } from "@mikro-orm/core";
 import { MikroORM } from "@mikro-orm/postgresql";
+import { TsMorphMetadataProvider } from "@mikro-orm/reflection";
 
 const userArray = [
   {
@@ -18,7 +19,12 @@ const userArray = [
   },
 ];
 const firstUser = userArray[0];
-new MikroORM({ dbName: ":memory:", entities: [User] });
+new MikroORM({
+  dbName: ":memory:",
+  entities: [User],
+  metadataProvider: TsMorphMetadataProvider,
+  metadataCache: { enabled: false },
+});
 
 describe("UsersService", () => {
   let service: UsersService;
@@ -30,17 +36,17 @@ describe("UsersService", () => {
         {
           provide: getRepositoryToken(User),
           useValue: {
-            find: jest.fn().mockResolvedValue(userArray),
-            findOneBy: jest.fn().mockResolvedValue(firstUser),
+            find: vi.fn().mockResolvedValue(userArray),
+            findOneBy: vi.fn().mockResolvedValue(firstUser),
           },
         },
         {
           provide: EntityManager,
           useValue: {
-            remove: jest.fn(),
-            persistAndFlush: jest.fn().mockImplementation(async (user: User) => {
+            remove: vi.fn(),
+            persist: vi.fn().mockImplementation((user: User) => {
               user.id = 3;
-              return user;
+              return { flush: async () => user };
             }),
           },
         },

@@ -1,5 +1,6 @@
 import { Migration } from '@mikro-orm/migrations';
 import { Questionnaire } from '../../src/research/questionnaires/questionnaire.entity.js';
+import { sql } from '@mikro-orm/core';
 
 export class Migration20250305095459 extends Migration {
 
@@ -12,7 +13,7 @@ export class Migration20250305095459 extends Migration {
     this.addSql(`alter table "study_participants" add constraint "study_participants_study_id_foreign" foreign key ("study_id") references "study" ("id") on update cascade on delete cascade;`);
     this.addSql(`alter table "study_participants" add constraint "study_participants_participant_id_foreign" foreign key ("participant_id") references "participant" ("id") on update cascade on delete cascade;`);
 
-    const questionnaires = await qb.select(["participant_id","study_id"]).distinct().execute<{ participant: number, study_id: number }[]>()
+    const questionnaires = await qb.select([sql.ref("participant_id"), sql.ref("study_id")]).distinct().execute<{ participant: number, study_id: number }[]>()
 
     for (const { participant, study_id } of questionnaires) {
       this.addSql(`insert into "study_participants" ("study_id", "participant_id") values (${study_id}, ${participant});`);

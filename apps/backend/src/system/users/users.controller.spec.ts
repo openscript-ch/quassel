@@ -19,8 +19,8 @@ describe("UsersController", () => {
         {
           provide: UsersService,
           useValue: {
-            create: jest.fn().mockImplementation((user: UserCreationDto) => Promise.resolve({ id: "3", ...user })),
-            findAll: jest.fn().mockResolvedValue([
+            create: vi.fn().mockImplementation((user: UserCreationDto) => Promise.resolve({ id: "3", ...user })),
+            findAll: vi.fn().mockResolvedValue([
               {
                 id: "1",
                 email: "jessica@example.com",
@@ -32,17 +32,17 @@ describe("UsersController", () => {
                 password: "$2a$10$uupGsF.gs4iDGmnZbOzpN.OnM5p60Y3gmCMW17UEUwH.yaYZ/QSUK",
               },
             ]),
-            findOne: jest.fn().mockImplementation((id: string) =>
+            findOne: vi.fn().mockImplementation((id: string) =>
               Promise.resolve({
                 email: "jessica@example.com",
                 password: "$2a$10$dbae5sMC7oH0icr/rDto..iMqylCbkF5u6N4WyiUsO4v52cRpPnfW",
                 id,
               })
             ),
-            update: jest.fn().mockImplementation((id: string, user: UserCreationDto) => {
+            update: vi.fn().mockImplementation((id: string, user: UserCreationDto) => {
               return Promise.resolve({ id, ...user });
             }),
-            remove: jest.fn(),
+            remove: vi.fn(),
           },
         },
       ],
@@ -57,8 +57,8 @@ describe("UsersController", () => {
   });
 
   describe("create()", () => {
-    it("should create a user", () => {
-      expect(controller.create(createUserDto)).resolves.toEqual({
+    it("should create a user", async () => {
+      await expect(controller.create(createUserDto)).resolves.toEqual({
         id: "3",
         ...createUserDto,
       });

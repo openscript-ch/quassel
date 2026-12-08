@@ -1,7 +1,7 @@
 import { Collection, quote } from "@mikro-orm/core";
 import { Entity, OneToMany, Property, ManyToOne, Formula } from "@mikro-orm/decorators/legacy";
 import { BaseEntity } from "../../common/entities/base.entity.js";
-import { Participant } from "../participants/participant.entity.js";
+import type { Participant } from "../participants/participant.entity.js";
 import { Entry } from "../entries/entry.entity.js";
 
 @Entity()

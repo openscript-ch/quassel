@@ -42,7 +42,7 @@ export class QuestionnaireResponseDto extends QuestionnaireBaseDto {
 
   @Type(() => ParticipantResponseDto)
   @Expose()
-  participant: ParticipantResponseDto;
+  participant: Exclude<ParticipantResponseDto, "latestQuestionnaire">;
 }
 
 export class QuestionnaireDetailResponseDto extends QuestionnaireResponseDto {

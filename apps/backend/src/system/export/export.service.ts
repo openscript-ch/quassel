@@ -2,7 +2,7 @@ import { Injectable } from "@nestjs/common";
 import { exec } from "node:child_process";
 import { promisify } from "node:util";
 import { ConfigService } from "../../config/config.service.js";
-import { EntityManager } from "@mikro-orm/postgresql";
+import { EntityManager, sql } from "@mikro-orm/postgresql";
 import { Entry } from "../../research/entries/entry.entity.js";
 
 const execPromise = promisify(exec);
@@ -37,18 +37,18 @@ export class ExportService {
       .createQueryBuilder(Entry, "entry")
       .select([
         "*",
-        "carer.name as carer_name",
-        "entryLanguages.ratio",
-        "language.id as language_id",
-        "language.name as langauge_name",
-        "questionnaire.title as questionnaire_title",
-        "questionnaire.started_at as questionnaire_started_at",
-        "questionnaire.ended_at as questionnaire_ended_at",
-        "questionnaire.created_at as questionnaire_created_at",
-        "questionnaire.completed_at as questionnaire_completed_at",
-        "questionnaire.remark as questionnaire_remark",
-        "participant.id as participant_id",
-        "participant.birthday",
+        sql.ref("carer.name").as("carer_name"),
+        sql.ref("entryLanguages.ratio"),
+        sql.ref("language.id").as("language_id"),
+        sql.ref("language.name").as("language_name"),
+        sql.ref("questionnaire.title").as("questionnaire_title"),
+        sql.ref("questionnaire.started_at").as("questionnaire_started_at"),
+        sql.ref("questionnaire.ended_at").as("questionnaire_ended_at"),
+        sql.ref("questionnaire.created_at").as("questionnaire_created_at"),
+        sql.ref("questionnaire.completed_at").as("questionnaire_completed_at"),
+        sql.ref("questionnaire.remark").as("questionnaire_remark"),
+        sql.ref("participant.id").as("participant_id"),
+        sql.ref("participant.birthday"),
       ])
       .distinct()
       .join("carer", "carer")

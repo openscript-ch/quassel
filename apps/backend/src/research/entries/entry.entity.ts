@@ -1,9 +1,9 @@
 import { Cascade, Collection, Opt, quote } from "@mikro-orm/core";
 import { Entity, ManyToOne, OneToMany, Property, Check } from "@mikro-orm/decorators/legacy";
 import { BaseEntity } from "../../common/entities/base.entity.js";
-import { Carer } from "../../defaults/carers/carer.entity.js";
+import type { Carer } from "../../defaults/carers/carer.entity.js";
 import { EntryLanguage } from "../entry-languages/entry-language.entity.js";
-import { Questionnaire } from "../questionnaires/questionnaire.entity.js";
+import type { Questionnaire } from "../questionnaires/questionnaire.entity.js";
 
 @Entity()
 export class Entry extends BaseEntity {

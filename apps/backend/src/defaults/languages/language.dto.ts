@@ -24,7 +24,7 @@ export class LanguageResponseDto extends LanguageBaseDto {
 
   @Type(() => ParticipantResponseDto)
   @Expose()
-  participant?: ParticipantResponseDto;
+  participant?: Exclude<ParticipantResponseDto, "latestQuestionnaire">;
 }
 
 export class LanguageCreationDto extends LanguageBaseDto {

@@ -34,6 +34,8 @@ const { entries } = Astro.props;
 <div>
   <p>More functions</p>
   <ul class="bubbles-list">
-    {entries.map((entry) => <li>{entry}</li>)}
+    {entries.map((entry) => (
+      <li>{entry}</li>
+    ))}
   </ul>
 </div>

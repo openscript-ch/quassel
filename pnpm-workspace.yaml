@@ -7,9 +7,10 @@ minimumReleaseAgeExclude:
   - "@iconify/json@2.2.564"
 allowBuilds:
   "@nestjs/core": true
-  '@parcel/watcher': set this to true or false
+  '@parcel/watcher': true
   "@scarf/scarf": true
   "@sentry-internal/node-cpu-profiler": true
+  "@swc/core": true
   core-js-pure: true
   esbuild: true
   nx: true

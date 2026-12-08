@@ -15,7 +15,7 @@ import { ErrorResponseDto } from "../../common/dto/error.dto.js";
 import { Roles } from "../../system/users/roles.decorator.js";
 import { UserRole } from "../../system/users/user.entity.js";
 import { QuestionnairesService } from "../questionnaires/questionnaires.service.js";
-import { OneOrMany } from "../../types.js";
+import type { OneOrMany } from "../../types.js";
 import { EntriesService } from "../entries/entries.service.js";
 import { EntryTemplateDto } from "../entries/entry.dto.js";
 import { Serialize } from "../../common/decorators/serialize.js";
