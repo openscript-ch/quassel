@@ -8,8 +8,9 @@ minimumReleaseAgeExclude:
 allowBuilds:
   "@nestjs/core": true
   '@parcel/watcher': true
-  "@scarf/scarf": true
+  "@scarf/scarf": false
   "@sentry-internal/node-cpu-profiler": true
+  "@sentry/node-cpu-profiler": true
   "@swc/core": true
   core-js-pure: true
   esbuild: true
