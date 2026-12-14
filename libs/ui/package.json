@@ -49,6 +49,5 @@
     "vite": "^8.4.2",
     "vite-plugin-dts": "^5.1.2",
     "vite-plugin-svgr": "^5.2.0"
-    
   }
 }

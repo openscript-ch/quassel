@@ -1,7 +1,5 @@
 .spaciousCalendar {
-    :global(.fc-timegrid-col-events) {
-        margin-right: 14%;
-    }
+    margin-right: 8%;
 }
 
 .eventSleepIndicator {
@@ -16,6 +14,14 @@
             var(--mantine-color-uzhBerry-4) 10px,
             var(--mantine-color-uzhGold-4) 10px,
             var(--mantine-color-uzhGold-4) 20px) !important;
-    opacity: .6 !important;
+    opacity: .7 !important;
     border: none;
+}
+
+.slotHeader > div {
+    align-self: center;
+}
+
+.slotHeaderInner {
+    font-size: 1em !important;
 }
