@@ -16,15 +16,16 @@ export class ParticipantsService {
 
   async create(participantCreationDto: OneOrMany<ParticipantCreationDto>) {
     const participantDtos = Array.isArray(participantCreationDto) ? participantCreationDto : [participantCreationDto];
-    const participants = participantDtos.map((dto) => {
-      const participant = new Participant();
-      participant.id = dto.id;
-      participant.birthday = dto.birthday;
-      return participant;
-    });
+
+    const participants = participantDtos.map((dto) =>
+      this.em.create(Participant, {
+        id: dto.id,
+        birthday: dto.birthday,
+      })
+    );
 
     try {
-      await this.em.persist(participants).flush();
+      await this.em.flush();
     } catch (e) {
       if (e instanceof UniqueConstraintViolationException) {
         throw new UnprocessableEntityException("Participant with this id already exists");
