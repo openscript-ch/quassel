@@ -4,6 +4,7 @@ import { Injectable } from "@nestjs/common";
 import { EntryCreationDto, EntryTemplateDto, EntryUpdateDto } from "./entry.dto.js";
 import { Entry } from "./entry.entity.js";
 import { EntityManager, raw } from "@mikro-orm/postgresql";
+import { instanceToPlain } from "class-transformer";
 
 @Injectable()
 export class EntriesService {
@@ -16,7 +17,9 @@ export class EntriesService {
   async create({ weekday, ...rest }: EntryCreationDto) {
     const entries = weekday.map((w) => {
       const entry = new Entry();
-      entry.assign({ ...rest, weekday: w }, { em: this.em });
+      const payload = instanceToPlain({ ...rest, weekday: w });
+
+      entry.assign(payload, { em: this.em, ignoreUndefined: true });
 
       this.em.persist(entry);
       return entry;
@@ -67,7 +70,8 @@ export class EntriesService {
   async update(id: number, entryMutationDto: EntryUpdateDto) {
     const entry = await this.entryRepository.findOneOrFail(id, { populate: ["entryLanguages"] });
 
-    entry.assign(entryMutationDto);
+    const payload = instanceToPlain(entryMutationDto);
+    entry.assign(payload);
 
     await this.em.persist(entry).flush();
 
