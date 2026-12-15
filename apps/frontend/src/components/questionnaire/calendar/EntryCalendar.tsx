@@ -87,7 +87,7 @@ export function EntryCalendar({
           end: getDateFromTimeAndWeekday(endedAt, weekday),
           title: carer.name,
           extendedProps: { entryLanguages, weeklyRecurring },
-          backgroundColor: carer.color ?? theme.colors[theme.primaryColor][4],
+          color: carer.color ?? theme.colors[theme.primaryColor][4],
           borderColor: carer.color ?? theme.colors[theme.primaryColor][4],
         })),
         // gaps
