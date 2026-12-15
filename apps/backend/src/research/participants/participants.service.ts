@@ -1,10 +1,10 @@
 import { InjectRepository } from "@mikro-orm/nestjs";
 import { Injectable, UnprocessableEntityException } from "@nestjs/common";
 import { EntityManager, EntityRepository, FilterQuery, QueryOrderMap, UniqueConstraintViolationException } from "@mikro-orm/core";
-import { ParticipantCreationDto, ParticipantMutationDto } from "./participant.dto";
-import { Participant } from "./participant.entity";
-import { OneOrMany } from "../../types";
-import { SortOrder } from "../../common/dto/sort.dto";
+import { ParticipantCreationDto, ParticipantMutationDto } from "./participant.dto.js";
+import { Participant } from "./participant.entity.js";
+import { OneOrMany } from "../../types.js";
+import { SortOrder } from "../../common/dto/sort.dto.js";
 
 @Injectable()
 export class ParticipantsService {
@@ -16,15 +16,16 @@ export class ParticipantsService {
 
   async create(participantCreationDto: OneOrMany<ParticipantCreationDto>) {
     const participantDtos = Array.isArray(participantCreationDto) ? participantCreationDto : [participantCreationDto];
-    const participants = participantDtos.map((dto) => {
-      const participant = new Participant();
-      participant.id = dto.id;
-      participant.birthday = dto.birthday;
-      return participant;
-    });
+
+    const participants = participantDtos.map((dto) =>
+      this.em.create(Participant, {
+        id: dto.id,
+        birthday: dto.birthday,
+      })
+    );
 
     try {
-      await this.em.persist(participants).flush();
+      await this.em.flush();
     } catch (e) {
       if (e instanceof UniqueConstraintViolationException) {
         throw new UnprocessableEntityException("Participant with this id already exists");

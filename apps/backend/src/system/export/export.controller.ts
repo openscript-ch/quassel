@@ -1,8 +1,8 @@
 import { Controller, Get, Query, Response, Request, ForbiddenException } from "@nestjs/common";
 import { ApiOperation, ApiQuery, ApiResponse } from "@nestjs/swagger";
 import { FastifyReply, FastifyRequest } from "fastify";
-import { ExportService } from "./export.service";
-import { UserRole } from "../users/user.entity";
+import { ExportService } from "./export.service.js";
+import { UserRole } from "../users/user.entity.js";
 
 enum ExportType {
   csv = "csv",

@@ -81,7 +81,7 @@ export const Route = createFileRoute("/_auth/administration/participants/")({
       </Button>,
     ],
   }),
-  loader: ({ context: { queryClient } }) => queryClient.ensureQueryData($api.queryOptions("get", "/participants")),
+  loader: ({ context: { queryClient } }) => queryClient.query({ ...$api.queryOptions("get", "/participants"), staleTime: "static" }),
   component: () => <AdministrationParticipantsIndex />,
   validateSearch: (search) => search as SearchParams,
 });

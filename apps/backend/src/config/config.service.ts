@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { ConfigService as NestConfigService } from "@nestjs/config";
-import { Configuration } from "./configuration";
+import { Configuration } from "./configuration.js";
 
 @Injectable()
 export class ConfigService {

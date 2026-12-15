@@ -1,11 +1,11 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from "@nestjs/common";
 import { ApiOperation, ApiQuery, ApiTags, ApiUnprocessableEntityResponse } from "@nestjs/swagger";
-import { CarersService } from "./carers.service";
-import { CarerCreationDto, CarerMutationDto, CarerResponseDto } from "./carer.dto";
-import { ErrorResponseDto } from "../../common/dto/error.dto";
-import { Roles } from "../../system/users/roles.decorator";
-import { UserRole } from "../../system/users/user.entity";
-import { Serialize } from "../../common/decorators/serialize";
+import { CarersService } from "./carers.service.js";
+import { CarerCreationDto, CarerMutationDto, CarerResponseDto } from "./carer.dto.js";
+import { ErrorResponseDto } from "../../common/dto/error.dto.js";
+import { Roles } from "../../system/users/roles.decorator.js";
+import { UserRole } from "../../system/users/user.entity.js";
+import { Serialize } from "../../common/decorators/serialize.js";
 
 @ApiTags("Carers")
 @Controller("carers")

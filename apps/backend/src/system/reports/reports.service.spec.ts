@@ -1,11 +1,11 @@
 import { Test, TestingModule } from "@nestjs/testing";
-import { ReportsService } from "./reports.service";
+import { ReportsService } from "./reports.service.js";
 import { Collection, EntityManager } from "@mikro-orm/postgresql";
-import { Questionnaire } from "../../research/questionnaires/questionnaire.entity";
-import { Language } from "../../defaults/languages/language.entity";
-import { EntryLanguage } from "../../research/entry-languages/entry-language.entity";
-import { Participant } from "../../research/participants/participant.entity";
-import { Entry } from "../../research/entries/entry.entity";
+import { Questionnaire } from "../../research/questionnaires/questionnaire.entity.js";
+import { Language } from "../../defaults/languages/language.entity.js";
+import { EntryLanguage } from "../../research/entry-languages/entry-language.entity.js";
+import { Participant } from "../../research/participants/participant.entity.js";
+import { Entry } from "../../research/entries/entry.entity.js";
 
 describe("ReportsService", () => {
   let service: ReportsService;

@@ -59,6 +59,6 @@ export const Route = createFileRoute("/_auth/administration/languages/")({
       </Button>,
     ],
   }),
-  loader: ({ context: { queryClient } }) => queryClient.ensureQueryData($api.queryOptions("get", "/languages")),
+  loader: ({ context: { queryClient } }) => queryClient.query({ ...$api.queryOptions("get", "/languages"), staleTime: "static" }),
   component: AdministrationLanguageIndex,
 });

@@ -1,5 +1,5 @@
-import { Entity, Enum, Property } from "@mikro-orm/core";
-import { BaseEntity } from "../../common/entities/base.entity";
+import { Entity, Enum, Property } from "@mikro-orm/decorators/legacy";
+import { BaseEntity } from "../../common/entities/base.entity.js";
 
 export enum UserRole {
   ASSISTANT = "ASSISTANT",

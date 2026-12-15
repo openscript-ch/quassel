@@ -1,8 +1,8 @@
 import { InjectRepository } from "@mikro-orm/nestjs";
 import { Injectable, UnprocessableEntityException } from "@nestjs/common";
-import { Carer } from "./carer.entity";
+import { Carer } from "./carer.entity.js";
 import { EntityManager, EntityRepository, FilterQuery, UniqueConstraintViolationException } from "@mikro-orm/core";
-import { CarerCreationDto, CarerMutationDto } from "./carer.dto";
+import { CarerCreationDto, CarerMutationDto } from "./carer.dto.js";
 
 @Injectable()
 export class CarersService {

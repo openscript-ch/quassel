@@ -61,10 +61,11 @@ function AdministrationParticipantsEdit() {
 
 export const Route = createFileRoute("/_auth/administration/participants/edit/$id")({
   loader: ({ params, context: { queryClient } }) =>
-    queryClient.ensureQueryData(
-      $api.queryOptions("get", "/participants/{id}", {
+    queryClient.query({
+      ...$api.queryOptions("get", "/participants/{id}", {
         params: { path: { id: params.id } },
-      })
-    ),
+      }),
+      staleTime: "static",
+    }),
   component: AdministrationParticipantsEdit,
 });

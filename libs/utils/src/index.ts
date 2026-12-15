@@ -1,2 +1,2 @@
-export * from "./date";
-export * from "./entry";
+export * from "./date.ts";
+export * from "./entry.ts";

@@ -31,7 +31,8 @@ describe("_auth route", () => {
 
     await router.load();
 
-    renderStage = () =>
+    renderStage = async () => {
+      await router.load();
       render(
         <QueryClientProvider client={queryClient}>
           <ThemeProvider>
@@ -39,10 +40,11 @@ describe("_auth route", () => {
           </ThemeProvider>
         </QueryClientProvider>
       );
+    };
   });
 
   it("should redirect to /session if not logged in", async () => {
-    renderStage();
+    await renderStage();
 
     await waitFor(() => {
       expect(history.location.pathname).toBe("/session");
@@ -54,7 +56,7 @@ describe("_auth route", () => {
       $session.set({ email: "hans.kanns@example.com" });
     });
 
-    renderStage();
+    await renderStage();
 
     await waitFor(() => {
       expect(history.location.pathname).toBe("/");

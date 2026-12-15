@@ -9,7 +9,7 @@
       "DOM"
     ],
     "module": "ESNext",
-    "target": "ES6",
+    "target": "esnext",
     "resolveJsonModule": true,
     "noEmit": true,
     "moduleResolution": "bundler",

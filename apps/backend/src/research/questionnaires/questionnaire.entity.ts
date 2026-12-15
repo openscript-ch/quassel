@@ -1,7 +1,8 @@
-import { Collection, Entity, Formula, ManyToOne, OneToMany, Property } from "@mikro-orm/core";
-import { BaseEntity } from "../../common/entities/base.entity";
-import { Participant } from "../participants/participant.entity";
-import { Entry } from "../entries/entry.entity";
+import { Collection, quote } from "@mikro-orm/core";
+import { Entity, OneToMany, Property, ManyToOne, Formula } from "@mikro-orm/decorators/legacy";
+import { BaseEntity } from "../../common/entities/base.entity.js";
+import type { Participant } from "../participants/participant.entity.js";
+import { Entry } from "../entries/entry.entity.js";
 
 @Entity()
 export class Questionnaire extends BaseEntity {
@@ -29,6 +30,6 @@ export class Questionnaire extends BaseEntity {
   @OneToMany(() => Entry, (entry) => entry.questionnaire)
   entries = new Collection<Entry>(this);
 
-  @Formula((alias) => `(EXTRACT (EPOCH FROM ${alias}.ended_at - ${alias}.started_at))::integer`)
+  @Formula((cols) => quote`(EXTRACT (EPOCH FROM ${cols.endedAt} - ${cols.startedAt}))::integer`)
   duration!: number;
 }

@@ -64,6 +64,7 @@ export function PeriodForm({ onSave, actionLabel, period }: PeriodFormProps) {
           <Stack>
             <MonthPicker
               {...f.getInputProps("range")}
+              key={period?.range[0]}
               size="md"
               type="range"
               minDate={period?.range[0] ?? undefined}
