@@ -68,10 +68,11 @@ function AdministrationStudiesEdit() {
 
 export const Route = createFileRoute("/_auth/administration/studies/$id")({
   loader: ({ params, context: { queryClient } }) =>
-    queryClient.ensureQueryData(
-      $api.queryOptions("get", "/studies/{id}", {
+    queryClient.query({
+      ...$api.queryOptions("get", "/studies/{id}", {
         params: { path: { id: params.id } },
-      })
-    ),
+      }),
+      staleTime: "static",
+    }),
   component: AdministrationStudiesEdit,
 });

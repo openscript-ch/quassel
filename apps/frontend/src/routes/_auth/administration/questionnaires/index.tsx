@@ -110,7 +110,7 @@ function AdministrationQuestionnairesIndex() {
 type SearchParams = NonNullable<paths["/questionnaires"]["get"]["parameters"]["query"]>;
 
 export const Route = createFileRoute("/_auth/administration/questionnaires/")({
-  loader: ({ context: { queryClient } }) => queryClient.ensureQueryData($api.queryOptions("get", "/questionnaires")),
+  loader: ({ context: { queryClient } }) => queryClient.query({ ...$api.queryOptions("get", "/questionnaires"), staleTime: "static" }),
   component: () => <AdministrationQuestionnairesIndex />,
   validateSearch: (search) => search as SearchParams,
 });

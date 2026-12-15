@@ -48,6 +48,7 @@ class EntryMutationDto extends EntryBaseDto {
   @Type(() => EntryLanguageCreationDto)
   entryLanguages: Array<EntryLanguageCreationDto>;
 }
+
 export class EntryCreationDto extends EntryMutationDto {
   weekday: number[];
 }

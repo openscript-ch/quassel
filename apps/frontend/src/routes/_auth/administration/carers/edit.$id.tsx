@@ -32,10 +32,11 @@ function AdministrationCarersEdit() {
 
 export const Route = createFileRoute("/_auth/administration/carers/edit/$id")({
   loader: ({ params, context: { queryClient } }) =>
-    queryClient.ensureQueryData(
-      $api.queryOptions("get", "/carers/{id}", {
+    queryClient.query({
+      ...$api.queryOptions("get", "/carers/{id}", {
         params: { path: { id: params.id } },
-      })
-    ),
+      }),
+      staleTime: "static",
+    }),
   component: AdministrationCarersEdit,
 });

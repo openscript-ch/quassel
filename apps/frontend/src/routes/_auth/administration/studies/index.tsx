@@ -62,6 +62,6 @@ export const Route = createFileRoute("/_auth/administration/studies/")({
       </Button>,
     ],
   }),
-  loader: ({ context: { queryClient } }) => queryClient.ensureQueryData($api.queryOptions("get", "/studies")),
+  loader: ({ context: { queryClient } }) => queryClient.query({ ...$api.queryOptions("get", "/studies"), staleTime: "static" }),
   component: () => <AdministrationStudiesIndex />,
 });
