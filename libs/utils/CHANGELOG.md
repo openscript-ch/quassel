@@ -1,5 +1,11 @@
 # @quassel/utils
 
+## 1.0.4
+
+### Patch Changes
+
+- a183626: upgrade dependencies
+
 ## 1.0.3
 
 ### Patch Changes

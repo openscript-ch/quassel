@@ -1,5 +1,14 @@
 # @quassel/frontend
 
+## 1.4.3
+
+### Patch Changes
+
+- a183626: upgrade dependencies
+- Updated dependencies [a183626]
+  - @quassel/ui@1.2.3
+  - @quassel/utils@1.0.4
+
 ## 1.4.2
 
 ### Patch Changes

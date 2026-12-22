@@ -1,5 +1,13 @@
 # @quassel/backend
 
+## 1.4.3
+
+### Patch Changes
+
+- a183626: upgrade dependencies
+- Updated dependencies [a183626]
+  - @quassel/utils@1.0.4
+
 ## 1.4.2
 
 ## 1.4.1

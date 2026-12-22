@@ -1,5 +1,11 @@
 # @quassel/website
 
+## 0.1.4
+
+### Patch Changes
+
+- a183626: upgrade dependencies
+
 ## 0.1.3
 
 ### Patch Changes
