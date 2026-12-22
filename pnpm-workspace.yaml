@@ -21,4 +21,4 @@ allowBuilds:
   unrs-resolver: true
 
 overrides:
-  fastify: "5.8.4"
+  fastify: "5.12.5"
