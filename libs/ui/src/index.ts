@@ -98,7 +98,8 @@ export {
   useMantineTheme,
 } from "@mantine/core";
 
-export { TimeInput, DateInput } from "@mantine/dates";
+export { TimeInput, DateInput, WeekPickerInput, getWeekFormatter } from "@mantine/dates";
+export type { DateFormatter } from "@mantine/dates";
 
 export { useDisclosure, useFullscreenDocument } from "@mantine/hooks";
 
