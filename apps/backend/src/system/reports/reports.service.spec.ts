@@ -92,7 +92,7 @@ describe("ReportsService", () => {
   });
 
   describe("getParticipantExposure", () => {
-    it("should get durations", () => {
+    it("should get durations", async () => {
       entry1.startedAt = "07:00:00";
       entry1.endedAt = "08:00:00";
 
@@ -101,13 +101,13 @@ describe("ReportsService", () => {
 
       questionnaire.entries = new Collection(questionnaire, [entry1, entry2]);
 
-      const exposure = service.getParticipantExposure(participant);
+      const exposure = await service.getParticipantExposure(participant);
 
       expect(exposure.get(language1)).toEqual(60 * 60);
       expect(exposure.get(language2)).toEqual(60 * 60);
     });
 
-    it("should get durations for all types of overlapping", () => {
+    it("should get durations for all types of overlapping", async () => {
       entry1.startedAt = "07:00:00";
       entry1.endedAt = "17:00:00";
 
@@ -125,7 +125,7 @@ describe("ReportsService", () => {
 
       questionnaire.entries = new Collection(questionnaire, [entry1, entry2, entry3, entry4, entry5]);
 
-      const exposure = service.getParticipantExposure(participant);
+      const exposure = await service.getParticipantExposure(participant);
 
       // 07:00-08:00 (100%) + 08:00-09:00 (50%) + 09:00-10:00 (33%) + 10:00-13:00 (50%) + 13:00-14:00 (100%) + 14:00-15:00 (50%) + 15:00-16:00 (100%) + 16:00-17:00 (50%)
       expect(exposure.get(language1)).toEqual((1 + 1 / 2 + 1 / 3 + 3 / 2 + 1 + 1 / 2 + 1 + 1 / 2) * 60 * 60);
@@ -139,7 +139,7 @@ describe("ReportsService", () => {
       expect(exposure.get(language5)).toEqual((1 / 2 + 2) * 60 * 60);
     });
 
-    it("should get durations if there are gaps", () => {
+    it("should get durations if there are gaps", async () => {
       entry1.startedAt = "07:00:00";
       entry1.endedAt = "08:00:00";
 
@@ -148,13 +148,13 @@ describe("ReportsService", () => {
 
       questionnaire.entries = new Collection(questionnaire, [entry1, entry2]);
 
-      const exposure = service.getParticipantExposure(participant);
+      const exposure = await service.getParticipantExposure(participant);
 
       expect(exposure.get(language1)).toEqual(60 * 60);
       expect(exposure.get(language2)).toEqual(60 * 60);
     });
 
-    it("should consider ratio for multiple languages", () => {
+    it("should consider ratio for multiple languages", async () => {
       entryLanguage1.ratio = 60;
       entryLanguage2.ratio = 40;
 
@@ -164,13 +164,13 @@ describe("ReportsService", () => {
 
       questionnaire.entries = new Collection(questionnaire, [entry1]);
 
-      const exposure = service.getParticipantExposure(participant);
+      const exposure = await service.getParticipantExposure(participant);
 
       expect(exposure.get(language1)).toEqual(0.6 * 60 * 60);
       expect(exposure.get(language2)).toEqual(0.4 * 60 * 60);
     });
 
-    it("should consider weekly recurring", () => {
+    it("should consider weekly recurring", async () => {
       entry1.weeklyRecurring = 1;
       entry2.weeklyRecurring = 2;
 
@@ -181,10 +181,63 @@ describe("ReportsService", () => {
 
       questionnaire.entries = new Collection(questionnaire, [entry1, entry2]);
 
-      const exposure = service.getParticipantExposure(participant);
+      const exposure = await service.getParticipantExposure(participant);
 
       expect(exposure.get(language1)).toEqual((2 / 3) * 60 * 60);
       expect(exposure.get(language2)).toEqual((1 / 3) * 60 * 60);
+    });
+
+    it("should only consider last period", async () => {
+      const questionnaire2 = new Questionnaire();
+      questionnaire.startedAt = new Date("2025-10-10");
+      questionnaire.endedAt = new Date("2025-10-20");
+      questionnaire2.startedAt = new Date("2025-10-21");
+      questionnaire2.endedAt = new Date("2025-10-30");
+      participant.questionnaires = new Collection(participant, [questionnaire, questionnaire2]);
+      questionnaire2.duration = 1;
+
+      entry1.startedAt = "08:00:00";
+      entry2.startedAt = "08:00:00";
+      entry1.endedAt = "09:00:00";
+      entry2.endedAt = "09:00:00";
+
+      questionnaire.entries = new Collection(questionnaire, [entry1]);
+      questionnaire2.entries = new Collection(questionnaire, [entry2]);
+
+      participant.questionnaires.matching = vi.fn().mockResolvedValue([questionnaire2]);
+
+      const exposure = await service.getParticipantExposure(participant, { lastPeriod: true });
+      expect(exposure.get(language2)).toEqual(1 * 60 * 60);
+    });
+
+    it("should consider cutoff date", async () => {
+      const questionnaire2 = new Questionnaire();
+      questionnaire.startedAt = new Date("2025-10-10");
+      questionnaire.endedAt = new Date("2025-10-20");
+      questionnaire2.startedAt = new Date("2025-10-21");
+      questionnaire2.endedAt = new Date("2025-10-31");
+      participant.questionnaires = new Collection(participant, [questionnaire, questionnaire2]);
+      questionnaire2.duration = 1;
+
+      entry1.startedAt = "08:00:00";
+      entry2.startedAt = "08:00:00";
+      entry3.startedAt = "10:00:00";
+      entry4.startedAt = "10:00:00";
+      entry1.endedAt = "09:00:00";
+      entry2.endedAt = "09:00:00";
+      entry3.endedAt = "11:00:00";
+      entry4.endedAt = "11:00:00";
+
+      entry3.entryLanguages = new Collection(entry3, [entryLanguage3]);
+      entry4.entryLanguages = new Collection(entry4, [entryLanguage3]);
+
+      questionnaire.entries = new Collection(questionnaire, [entry1, entry3]);
+      questionnaire2.entries = new Collection(questionnaire, [entry2, entry4]);
+
+      const exposure = await service.getParticipantExposure(participant, { cutoffDate: "2025-10-15" });
+      expect(exposure.get(language1)).toEqual((1 / 2) * 60 * 60);
+      expect(exposure.get(language2)).toEqual(1 * 60 * 60);
+      expect(exposure.get(language3)).toEqual(1 * 60 * 60 + (1 / 2) * 60 * 60);
     });
   });
 });

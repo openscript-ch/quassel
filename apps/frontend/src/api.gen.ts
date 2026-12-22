@@ -1385,6 +1385,8 @@ export interface operations {
         parameters: {
             query: {
                 studyId: string;
+                lastPeriod?: boolean;
+                cutoffDate?: string;
             };
             header?: never;
             path?: never;
