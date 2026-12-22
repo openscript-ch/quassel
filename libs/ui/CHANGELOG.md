@@ -1,5 +1,11 @@
 # @quassel/ui
 
+## 1.2.3
+
+### Patch Changes
+
+- a183626: upgrade dependencies
+
 ## 1.2.2
 
 ### Patch Changes
