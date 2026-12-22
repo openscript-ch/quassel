@@ -1,7 +1,7 @@
-import FullCalendar from "@fullcalendar/react";
-import interactionPlugin from "@fullcalendar/interaction";
-import timeGridPlugin from "@fullcalendar/timegrid";
-import { DateSelectArg, EventChangeArg, EventInput } from "@fullcalendar/core";
+import FullCalendar, { CalendarOptions, DateSelectInfo, EventChangeInfo, EventClickInfo } from "@fullcalendar/react";
+import interactionPlugin from "@fullcalendar/react/interaction";
+import timeGridPlugin from "@fullcalendar/react/timegrid";
+import { EventInput } from "@fullcalendar/react";
 import { Button, Modal, useDisclosure, useMantineTheme } from "@quassel/ui";
 import { GapsPerDay, getDateFromTimeAndWeekday, getNext, getTime, groupByWeekday, isSame } from "@quassel/utils";
 import { QuestionnaireEntry } from "./QuestionnaireEntry";
@@ -10,12 +10,16 @@ import { EntityForm, EntryFormValues } from "./EntryForm";
 import { useEffect, useState } from "react";
 import { format } from "../../../stores/i18n";
 import { useStore } from "@nanostores/react";
-import { EventImpl } from "@fullcalendar/core/internal";
 import styles from "./EntryCalendar.module.css";
 import { $layout } from "../../../stores/layout";
 import { C } from "../../../configuration";
+import themePlugin from "@fullcalendar/react/themes/classic";
+import "@fullcalendar/react/skeleton.css";
+import "@fullcalendar/react/themes/classic/theme.css";
+import "@fullcalendar/react/themes/classic/palette.css";
+import "./CalendarTheme.css";
 
-const calendarBaseConfig: FullCalendar["props"] = {
+const calendarBaseConfig: CalendarOptions = {
   allDaySlot: false,
   headerToolbar: false,
   slotMinTime: C.calendar.minTime,
@@ -83,7 +87,7 @@ export function EntryCalendar({
           end: getDateFromTimeAndWeekday(endedAt, weekday),
           title: carer.name,
           extendedProps: { entryLanguages, weeklyRecurring },
-          backgroundColor: carer.color ?? theme.colors[theme.primaryColor][4],
+          color: carer.color ?? theme.colors[theme.primaryColor][4],
           borderColor: carer.color ?? theme.colors[theme.primaryColor][4],
         })),
         // gaps
@@ -105,14 +109,12 @@ export function EntryCalendar({
             {
               start: getDateFromTimeAndWeekday("05:00:00", index),
               end: getDateFromTimeAndWeekday(minStart, index),
-              backgroundColor: theme.colors.uzhBlue[9],
               className: styles.eventSleepIndicator,
               display: "background",
             },
             {
               start: getDateFromTimeAndWeekday(maxEnd, index),
               end: getDateFromTimeAndWeekday("23:59:59", index),
-              backgroundColor: theme.colors.uzhBlue[9],
               className: styles.eventSleepIndicator,
               display: "background",
             },
@@ -122,7 +124,7 @@ export function EntryCalendar({
     }
   }, [entries, gaps]);
 
-  const setupEntryUpdate = (event: EventImpl) => {
+  const setupEntryUpdate = (event: EventClickInfo["event"]) => {
     const { carer, entryLanguages, id, weekday, ...rest } = entries?.find((entry) => entry.id.toString() === event.id) ?? {};
 
     setEntryDraft({
@@ -139,7 +141,7 @@ export function EntryCalendar({
     open();
   };
 
-  const setupEntryCreate = ({ start, end }: DateSelectArg | EventImpl) => {
+  const setupEntryCreate = ({ start, end }: DateSelectInfo | EventClickInfo["event"]) => {
     if (!start || !end) return;
     if (end.getHours() === 0 && end.getMinutes() === 0) end.setTime(end.getTime() - 1000);
 
@@ -147,7 +149,7 @@ export function EntryCalendar({
     open();
   };
 
-  const handleEventChange = ({ event: { id, start, end } }: EventChangeArg) => {
+  const handleEventChange = ({ event: { id, start, end } }: EventChangeInfo) => {
     if (!start || !end) return;
 
     if (end.getMinutes() === 59 && end.getHours() < 23) {
@@ -190,9 +192,11 @@ export function EntryCalendar({
       </Modal>
       <FullCalendar
         {...calendarBaseConfig}
-        plugins={[timeGridPlugin, interactionPlugin]}
+        plugins={[themePlugin, timeGridPlugin, interactionPlugin]}
         events={events}
-        viewClassNames={fullscreen || admin ? styles.spaciousCalendar : undefined}
+        eventClass={fullscreen || admin ? styles.spaciousCalendar : undefined}
+        slotHeaderInnerClass={styles.slotHeaderInner}
+        slotHeaderClass={styles.slotHeader}
         dayHeaderContent={({ date }) => (
           <Button
             variant="subtle"
@@ -214,6 +218,7 @@ export function EntryCalendar({
         }}
         eventChange={handleEventChange}
         eventContent={({ event }) => <QuestionnaireEntry event={event} />}
+        backgroundEventColor={theme.colors.uzhBlue[9]}
       />
     </>
   );

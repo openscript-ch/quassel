@@ -37,7 +37,6 @@ function QuestionnaireNew() {
 
   const startFromBirthday = participant?.birthday ? getStartOf("month", new Date(participant.birthday)) : undefined;
   const startFromPrevious = prevEndDate ? getNext("month", new Date(prevEndDate)) : undefined;
-
   const startDate = (startFromPrevious ?? startFromBirthday)?.toISOString();
 
   const onSave = async ({ title, range: [startedAt, endedAt] }: PeriodFormValues) => {

@@ -58,6 +58,6 @@ export const Route = createFileRoute("/_auth/administration/carers/")({
       </Button>,
     ],
   }),
-  loader: ({ context: { queryClient } }) => queryClient.ensureQueryData($api.queryOptions("get", "/carers")),
+  loader: ({ context: { queryClient } }) => queryClient.query({ ...$api.queryOptions("get", "/carers"), staleTime: "static" }),
   component: () => <AdministrationCarersIndex />,
 });

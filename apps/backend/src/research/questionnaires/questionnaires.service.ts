@@ -1,12 +1,12 @@
 import { EntityRepository, EntityManager, UniqueConstraintViolationException, FilterQuery, QueryOrderMap } from "@mikro-orm/core";
 import { InjectRepository } from "@mikro-orm/nestjs";
 import { BadRequestException, Injectable, UnprocessableEntityException } from "@nestjs/common";
-import { QuestionnaireCreationDto, QuestionnaireMutationDto } from "./questionnaire.dto";
-import { Questionnaire } from "./questionnaire.entity";
-import { Entry } from "../entries/entry.entity";
-import { EntryLanguage } from "../entry-languages/entry-language.entity";
+import { QuestionnaireCreationDto, QuestionnaireMutationDto } from "./questionnaire.dto.js";
+import { Questionnaire } from "./questionnaire.entity.js";
+import { Entry } from "../entries/entry.entity.js";
+import { EntryLanguage } from "../entry-languages/entry-language.entity.js";
 import { addDays, isSameDay } from "date-fns";
-import { SortOrder } from "../../common/dto/sort.dto";
+import { SortOrder } from "../../common/dto/sort.dto.js";
 
 @Injectable()
 export class QuestionnairesService {

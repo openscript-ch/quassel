@@ -1,7 +1,7 @@
 import { Controller, Get, Query, Response } from "@nestjs/common";
 import { ApiOperation, ApiQuery, ApiResponse } from "@nestjs/swagger";
 import { FastifyReply } from "fastify";
-import { ReportsService } from "./reports.service";
+import { ReportsService } from "./reports.service.js";
 
 @Controller("reports")
 export class ReportsController {

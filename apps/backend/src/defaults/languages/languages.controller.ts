@@ -1,11 +1,11 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from "@nestjs/common";
 import { ApiOperation, ApiQuery, ApiTags, ApiUnprocessableEntityResponse } from "@nestjs/swagger";
-import { LanguagesService } from "./languages.service";
-import { ErrorResponseDto } from "../../common/dto/error.dto";
-import { Roles } from "../../system/users/roles.decorator";
-import { UserRole } from "../../system/users/user.entity";
-import { LanguageCreationDto, LanguageResponseDto, LanguageMutationDto } from "./language.dto";
-import { Serialize } from "../../common/decorators/serialize";
+import { LanguagesService } from "./languages.service.js";
+import { ErrorResponseDto } from "../../common/dto/error.dto.js";
+import { Roles } from "../../system/users/roles.decorator.js";
+import { UserRole } from "../../system/users/user.entity.js";
+import { LanguageCreationDto, LanguageResponseDto, LanguageMutationDto } from "./language.dto.js";
+import { Serialize } from "../../common/decorators/serialize.js";
 
 @ApiTags("Languages")
 @Controller("languages")

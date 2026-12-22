@@ -100,7 +100,7 @@ export {
 
 export { TimeInput, DateInput } from "@mantine/dates";
 
-export { useDisclosure, useFullscreen } from "@mantine/hooks";
+export { useDisclosure, useFullscreenDocument } from "@mantine/hooks";
 
 export { notifications, type NotificationData } from "@mantine/notifications";
 

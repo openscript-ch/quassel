@@ -31,7 +31,6 @@ Sentry.init({
   enabled: Boolean(sentryDsn),
   integrations: [Sentry.browserTracingIntegration()],
   tracesSampleRate: 1.0,
-  sendDefaultPii: true,
 });
 
 const currentTheme = mergeThemeOverrides(defaultTheme, { primaryColor: C.env.themeColor });

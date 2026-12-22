@@ -1,9 +1,9 @@
 import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from "@nestjs/common";
 import { FastifyRequest } from "fastify";
 import { Reflector } from "@nestjs/core";
-import { IS_PUBLIC_KEY } from "./public.decorator";
-import { ConfigService } from "../../config/config.service";
-import { UsersService } from "../users/users.service";
+import { IS_PUBLIC_KEY } from "./public.decorator.js";
+import { ConfigService } from "../../config/config.service.js";
+import { UsersService } from "../users/users.service.js";
 
 @Injectable()
 export class SessionGuard implements CanActivate {

@@ -1,11 +1,11 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post } from "@nestjs/common";
 import { ApiNotFoundResponse, ApiOperation, ApiTags, ApiUnprocessableEntityResponse } from "@nestjs/swagger";
-import { ErrorResponseDto } from "../../common/dto/error.dto";
-import { Roles } from "../../system/users/roles.decorator";
-import { UserRole } from "../../system/users/user.entity";
-import { StudiesService } from "./studies.service";
-import { StudyCreationDto, StudyResponseDto, StudyMutationDto, StudyDetailResponseDto } from "./study.dto";
-import { Serialize } from "../../common/decorators/serialize";
+import { ErrorResponseDto } from "../../common/dto/error.dto.js";
+import { Roles } from "../../system/users/roles.decorator.js";
+import { UserRole } from "../../system/users/user.entity.js";
+import { StudiesService } from "./studies.service.js";
+import { StudyCreationDto, StudyResponseDto, StudyMutationDto, StudyDetailResponseDto } from "./study.dto.js";
+import { Serialize } from "../../common/decorators/serialize.js";
 
 @ApiTags("Studies")
 @Controller("studies")

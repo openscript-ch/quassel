@@ -77,7 +77,10 @@ function AdministrationExportIndex() {
 
 export const Route = createFileRoute("/_auth/administration/export/")({
   loader: ({ context: { queryClient } }) => {
-    queryClient.ensureQueryData($api.queryOptions("get", "/studies"));
+    queryClient.query({
+      ...$api.queryOptions("get", "/studies"),
+      staleTime: "static",
+    });
   },
   component: AdministrationExportIndex,
 });

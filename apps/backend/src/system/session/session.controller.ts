@@ -1,12 +1,12 @@
 import { Body, Controller, Delete, Get, HttpCode, Post, Session, UnauthorizedException } from "@nestjs/common";
 import { ApiNoContentResponse, ApiOperation, ApiResponse, ApiTags, ApiUnauthorizedResponse } from "@nestjs/swagger";
-import { SessionService } from "./session.service";
+import { SessionService } from "./session.service.js";
 import { Session as FastifySession } from "@fastify/secure-session";
-import { Public } from "./public.decorator";
-import { ErrorResponseDto } from "../../common/dto/error.dto";
-import { CustomApiUnauthorizedResponse } from "../../common/decorators/custom-api-unauthorized-response";
-import { SessionCreationDto, SessionResponseDto } from "./session.dto";
-import { Serialize } from "../../common/decorators/serialize";
+import { Public } from "./public.decorator.js";
+import { ErrorResponseDto } from "../../common/dto/error.dto.js";
+import { CustomApiUnauthorizedResponse } from "../../common/decorators/custom-api-unauthorized-response.js";
+import { SessionCreationDto, SessionResponseDto } from "./session.dto.js";
+import { Serialize } from "../../common/decorators/serialize.js";
 
 @ApiTags("Session")
 @Controller("session")

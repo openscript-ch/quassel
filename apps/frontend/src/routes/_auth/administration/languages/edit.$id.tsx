@@ -57,6 +57,6 @@ function AdministrationLanguagesEdit() {
 
 export const Route = createFileRoute("/_auth/administration/languages/edit/$id")({
   loader: ({ params, context: { queryClient } }) =>
-    queryClient.ensureQueryData($api.queryOptions("get", "/languages/{id}", { params: { path: params } })),
+    queryClient.query({ ...$api.queryOptions("get", "/languages/{id}", { params: { path: params } }), staleTime: "static" }),
   component: AdministrationLanguagesEdit,
 });

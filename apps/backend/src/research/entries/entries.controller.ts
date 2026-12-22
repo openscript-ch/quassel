@@ -1,9 +1,9 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from "@nestjs/common";
 import { ApiTags, ApiOperation, ApiUnprocessableEntityResponse, ApiQuery } from "@nestjs/swagger";
-import { ErrorResponseDto } from "../../common/dto/error.dto";
-import { EntriesService } from "./entries.service";
-import { EntryCreationDto, EntryResponseDto, EntryUpdateDto } from "./entry.dto";
-import { Serialize } from "../../common/decorators/serialize";
+import { ErrorResponseDto } from "../../common/dto/error.dto.js";
+import { EntriesService } from "./entries.service.js";
+import { EntryCreationDto, EntryResponseDto, EntryUpdateDto } from "./entry.dto.js";
+import { Serialize } from "../../common/decorators/serialize.js";
 
 @ApiTags("Entries")
 @Controller("entries")

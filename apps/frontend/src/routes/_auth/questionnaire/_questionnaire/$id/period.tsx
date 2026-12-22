@@ -54,10 +54,12 @@ function QuestionnairePeriod() {
 
 export const Route = createFileRoute("/_auth/questionnaire/_questionnaire/$id/period")({
   loader: ({ params, context: { queryClient } }) =>
-    queryClient.ensureQueryData(
-      $api.queryOptions("get", "/questionnaires/{id}", {
+    queryClient.query({
+      ...$api.queryOptions("get", "/questionnaires/{id}", {
         params: { path: { id: params.id } },
-      })
-    ),
+      }),
+
+      staleTime: "static",
+    }),
   component: QuestionnairePeriod,
 });

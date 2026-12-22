@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { Button, TextInput, useForm } from "@quassel/ui";
+import { Button, NumberInput, TextInput, useForm } from "@quassel/ui";
 import { $api } from "../../../../stores/api";
 import { components } from "../../../../api.gen";
 
@@ -25,7 +25,15 @@ function AdministrationStudiesNew() {
 
   return (
     <form autoComplete="off" onSubmit={f.onSubmit(handleSubmit)}>
-      <TextInput label="Id" type="number" {...f.getInputProps("id")} defaultValue={undefined} required />
+      <NumberInput
+        label="Id"
+        {...f.getInputProps("id")}
+        defaultValue={undefined}
+        allowNegative={false}
+        allowDecimal={false}
+        hideControls
+        required
+      />
       <TextInput label="Title" type="text" {...f.getInputProps("title")} required />
 
       <Button type="submit" fullWidth mt="xl" loading={createStudyMutation.isPending}>

@@ -1,6 +1,6 @@
 import { Test, TestingModule } from "@nestjs/testing";
-import { SessionController } from "./session.controller";
-import { SessionService } from "./session.service";
+import { SessionController } from "./session.controller.js";
+import { SessionService } from "./session.service.js";
 
 describe("SessionController", () => {
   let controller: SessionController;

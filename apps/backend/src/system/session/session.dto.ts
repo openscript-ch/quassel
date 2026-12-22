@@ -1,7 +1,7 @@
 import { ApiProperty } from "@nestjs/swagger";
 import { IsEmail, IsNotEmpty, IsNumber, IsString } from "class-validator";
 import { Expose } from "class-transformer";
-import { UserResponseDto } from "../users/user.dto";
+import { UserResponseDto } from "../users/user.dto.js";
 
 class SessionBaseDto {
   @ApiProperty({ example: "admin@example.com", description: "The email of the user" })

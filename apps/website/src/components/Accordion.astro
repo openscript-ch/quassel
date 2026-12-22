@@ -166,30 +166,26 @@ items.forEach((item) => {
 <div class:list={["accordion", { imageLeft }]}>
   <div class="features">
     <ul>
-      {
-        items.map(({ icon: Icon, screenshot, title, description }) => (
-          <li data-screenshot={screenshot}>
-            <Icon />
-            <h3>{title}</h3>
-            <p>{description}</p>
-          </li>
-        ))
-      }
+      {items.map(({ icon: Icon, screenshot, title, description }) => (
+        <li data-screenshot={screenshot}>
+          <Icon />
+          <h3>{title}</h3>
+          <p>{description}</p>
+        </li>
+      ))}
     </ul>
     <slot />
   </div>
   <div class="display">
     <Lightbox class="screenshots">
-      {
-        items.map(({ screenshot, title }) => (
-          <Image
-            src={screenshots[`${SCREENSHOT_PATH}${screenshot}`]()}
-            alt={`${title} screenshot`}
-            loading="eager"
-            data-screenshot={screenshot}
-          />
-        ))
-      }
+      {items.map(({ screenshot, title }) => (
+        <Image
+          src={screenshots[`${SCREENSHOT_PATH}${screenshot}`]()}
+          alt={`${title} screenshot`}
+          loading="eager"
+          data-screenshot={screenshot}
+        />
+      ))}
     </Lightbox>
     <Frame />
   </div>

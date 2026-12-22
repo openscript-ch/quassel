@@ -1,7 +1,7 @@
 import { ApiProperty, PartialType } from "@nestjs/swagger";
 import { IsNotEmpty, IsOptional, Matches, MinLength } from "class-validator";
 import { Expose, Type } from "class-transformer";
-import { ParticipantResponseDto } from "../../research/participants/participant.dto";
+import { ParticipantResponseDto } from "../../research/participants/participant.dto.js";
 
 class CarerBaseDto {
   @ApiProperty({ example: "Grandmother", description: "The name of the carer" })

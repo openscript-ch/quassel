@@ -1,8 +1,8 @@
 import { Test, TestingModule } from "@nestjs/testing";
-import { ParticipantsController } from "./participants.controller";
-import { ParticipantsService } from "./participants.service";
-import { QuestionnairesService } from "../questionnaires/questionnaires.service";
-import { EntriesService } from "../entries/entries.service";
+import { ParticipantsController } from "./participants.controller.js";
+import { ParticipantsService } from "./participants.service.js";
+import { QuestionnairesService } from "../questionnaires/questionnaires.service.js";
+import { EntriesService } from "../entries/entries.service.js";
 
 describe("ParticipantsController", () => {
   let controller: ParticipantsController;

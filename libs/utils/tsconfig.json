@@ -7,11 +7,13 @@
       "ES2024",
       "DOM"
     ],
-    "module": "ESNext",
-    "target": "ES6",
+    "module": "esnext",
+    "target": "esnext",
     "resolveJsonModule": true,
     "noEmit": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "allowSyntheticDefaultImports": true,
+    "allowImportingTsExtensions": true,
+    "skipLibCheck": true
   }
 }

@@ -1,7 +1,7 @@
 import { ApiProperty } from "@nestjs/swagger";
 import { Expose, Type } from "class-transformer";
 import { Min, Max } from "class-validator";
-import { LanguageResponseDto } from "../../defaults/languages/language.dto";
+import { LanguageResponseDto } from "../../defaults/languages/language.dto.js";
 
 export class EntryLanguageBaseDto {
   @ApiProperty({ example: "50", description: "The ratio in percent of the entry language" })

@@ -195,7 +195,7 @@ export function EntityForm({ onSave, onDelete, onAddCarer, onAddLanguage, entry,
 
         <Group justify="flex-end">
           {onDelete && (
-            <Button onClick={onDelete} variant="outline" color="uzhOrange">
+            <Button onClick={onDelete} variant="outline" c="uzhOrange">
               {t.actionDelete}
             </Button>
           )}
