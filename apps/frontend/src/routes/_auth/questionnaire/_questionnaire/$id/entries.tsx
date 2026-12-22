@@ -5,8 +5,9 @@ import { useStore } from "@nanostores/react";
 import { $api } from "../../../../../stores/api";
 import { useEffect, useState } from "react";
 import { components } from "../../../../../api.gen";
-import { GapsPerDay, resolveGaps } from "@quassel/utils";
+import { GapsPerDay, getYearAndMonthDiff, resolveGaps } from "@quassel/utils";
 import { QuestionnaireEntries } from "../../../../../components/questionnaire/QuestionnaireEntries";
+import { params } from "@nanostores/i18n";
 
 const messages = i18n("questionnaireEntries", {
   formAction: "Continue",
@@ -22,6 +23,7 @@ const messages = i18n("questionnaireEntries", {
   confirmClearDialogDescription: "When confirming, all entries from this questionnaires will be removed. This action can't be undone.",
   confirmClearDialogCancel: "Cancel",
   confirmClearDialogConfirm: "Clear all",
+  ageTitle: params("{ageStartY} Years, {ageStartM} Months - {ageEndY} Years, {ageEndM} Months"),
 });
 
 export function Entries() {
@@ -36,6 +38,20 @@ export function Entries() {
 
   const [gaps, setGaps] = useState<GapsPerDay>();
   const [highlightGaps, setHighlightGaps] = useState(false);
+
+  const participantBirthday = questionnaire.participant.birthday;
+  const startDiff = participantBirthday ? getYearAndMonthDiff(participantBirthday, questionnaire.startedAt) : undefined;
+  const endDiff = participantBirthday ? getYearAndMonthDiff(participantBirthday, questionnaire.endedAt) : undefined;
+
+  const participantAges =
+    startDiff && endDiff
+      ? {
+          ageStartY: startDiff.years,
+          ageStartM: startDiff.months,
+          ageEndY: endDiff.years,
+          ageEndM: endDiff.months,
+        }
+      : undefined;
 
   const f = useForm<{ entries: components["schemas"]["EntryResponseDto"][] }>({
     initialValues: {
@@ -86,8 +102,15 @@ export function Entries() {
   return (
     <form onSubmit={f.onSubmit(handleSubmit, handleGapValidation)}>
       <Stack>
-        <Group justify="space-between">
-          <Title order={3}>{questionnaire.title}</Title>
+        <Group justify="space-between" align="start">
+          <Stack gap="xs">
+            <Title order={3}>{questionnaire.title}</Title>
+            {participantAges && (
+              <Text c="dimmed" fz={14}>
+                {t.ageTitle(participantAges)}
+              </Text>
+            )}
+          </Stack>
           <Button variant="default" onClick={handleClearEntries} rightSection={<IconClearAll />}>
             Clear all
           </Button>

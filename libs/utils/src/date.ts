@@ -1,4 +1,4 @@
-import dayjs from "dayjs";
+import dayjs, { OpUnitType, QUnitType } from "dayjs";
 import utc from "dayjs/plugin/utc.js";
 import customParseFormat from "dayjs/plugin/customParseFormat.js";
 import isoWeek from "dayjs/plugin/isoWeek.js";
@@ -27,3 +27,13 @@ export function getDateFromTimeAndWeekday(time: string, weekday: number) {
     .isoWeekday(weekday === 0 ? 7 : weekday)
     .toDate();
 }
+
+export const getPositiveDiff = (left: Date | string, right: Date | string, unit: QUnitType | OpUnitType = "days") =>
+  Math.abs(dayjs(left).diff(dayjs(right), unit));
+
+export const getYearAndMonthDiff = (left: Date | string, right: Date | string) => {
+  const years = getPositiveDiff(left, right, "years");
+  const months = getPositiveDiff(left, right, "months") - 12 * years;
+
+  return { years, months };
+};
